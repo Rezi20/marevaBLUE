@@ -493,7 +493,7 @@
       const scrollPadding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
       const targetY = target.getBoundingClientRect().top + (window.scrollY || root.scrollTop) - scrollPadding;
       if (window.location.hash !== href) history.pushState(null, '', href);
-      animateScrollTo(targetY, 3000);
+      animateScrollTo(targetY, 1000);
     }
     nav.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
@@ -632,7 +632,7 @@ if (aboutFlipCard) {
       seconds: $('#promoSeconds')
     };
     const now = new Date();
-    const countdownTarget = new Date(now.getFullYear(), 11, 25);
+    const countdownTarget = new Date(now.getFullYear(), 11, 31);
     if (countdownTarget <= now) countdownTarget.setFullYear(countdownTarget.getFullYear() + 1);
     function updateCountdown() {
       if (!countdown) return;
