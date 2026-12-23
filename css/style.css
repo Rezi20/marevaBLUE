@@ -1,33 +1,52 @@
+/* =========================================================
+   1. FONTS
+   Import the two fonts used throughout the website.
+   DM Sans: general text.
+   Manrope: headings, buttons, and branding.
+========================================================= */
+
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
-/* Shared colors, shadows, and shape values used across the site. */
+
+/* =========================================================
+   2. GLOBAL DESIGN VARIABLES
+   Centralised values used throughout the website.
+   Change these variables to update the site's overall theme.
+========================================================= */
+
 :root {
-  --navy: #111111;
-  --blue: #1e1e1e;
-  --blue2: #2f4bff;
-  --gold: #2f4bff;
-  --gold2: #0022fd;
-  --ink: #111111;
-  --muted: #787878;
-  --paper: #faf9f6;
-  --white: #ffffff;
-  --line: #e6e3dd;
-  --pale: #f1f1f1;
+  --navy: #111111;       /* Main dark colour */
+  --blue: #1e1e1e;       /* Secondary dark colour */
+  --blue2: #2f4bff;      /* Main blue accent */
+  --gold: #2f4bff;       /* Accent colour used by gold-named classes */
+  --gold2: #0022fd;      /* Darker accent variation */
+  --ink: #111111;        /* Main text colour */
+  --muted: #787878;      /* Secondary text colour */
+  --paper: #faf9f6;      /* Main page background */
+  --white: #ffffff;      /* White */
+  --line: #e6e3dd;       /* Borders and separators */
+  --pale: #f1f1f1;       /* Light background sections */
   --shadow: 0 22px 60px rgba(19, 19, 19, 0.12);
-  --radius: 22px;
+  --radius: 22px;        /* Standard rounded corner size */
 }
 
 
+/* =========================================================
+   3. GLOBAL RESET AND BASE STYLES
+========================================================= */
+
+/* Makes width and height calculations include padding and borders. */
 * {
   box-sizing: border-box;
 }
 
-/* Base document behavior and default typography. */
+/* Controls page scrolling and anchor navigation positioning. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
 
+/* Main page defaults. */
 body {
   margin: 0;
   background: var(--paper);
@@ -36,11 +55,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Removes the default underline from links. */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Makes form controls inherit the website's typography. */
 button,
 input,
 textarea,
@@ -48,21 +69,31 @@ select {
   font: inherit;
 }
 
+/* Displays the pointer cursor over buttons. */
 button {
   cursor: pointer;
 }
 
+/* Reusable centred content container.
+   Maximum width: 1160px. */
 .wrap {
   width: min(1160px, calc(100% - 44px));
   margin: auto;
 }
 
+/* Visible keyboard focus indicator for accessibility. */
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
-/* Sticky header, brand, desktop links, and mobile menu trigger. */
+
+/* =========================================================
+   4. HEADER AND NAVIGATION
+   Sticky navigation bar, logo, desktop links, and mobile menu.
+========================================================= */
+
+/* Keeps the navigation at the top while scrolling. */
 .topbar {
   position: sticky;
   top: 0;
@@ -72,6 +103,7 @@ button {
   border-bottom: 1px solid rgba(19, 19, 19, 0.08);
 }
 
+/* Main navigation layout. */
 .nav {
   height: 78px;
   display: flex;
@@ -80,6 +112,7 @@ button {
   gap: 16px;
 }
 
+/* Brand name and logo alignment. */
 .brand {
   display: flex;
   align-items: center;
@@ -91,6 +124,7 @@ button {
   color: var(--navy);
 }
 
+/* Controls the logo image dimensions. */
 .brand-logo {
   display: block;
   width: auto;
@@ -99,6 +133,7 @@ button {
   object-fit: contain;
 }
 
+/* Optional circular brand symbol. */
 .brand-mark {
   height: 34px;
   width: 34px;
@@ -110,6 +145,7 @@ button {
   font: 500 21px Georgia;
 }
 
+/* Small secondary text beneath the brand name. */
 .brand small {
   display: block;
   font: 600 8px "DM Sans";
@@ -118,6 +154,7 @@ button {
   margin-top: 2px;
 }
 
+/* Desktop navigation links. */
 .links {
   display: flex;
   align-items: center;
@@ -127,15 +164,18 @@ button {
   color: #434343;
 }
 
+/* Smooth colour transition when hovering over navigation links. */
 .links a {
   transition: 0.2s;
 }
 
+/* Highlights the hovered or currently active navigation link. */
 .links a:hover,
 .links a.active {
   color: var(--blue2);
 }
 
+/* Main navigation call-to-action button. */
 .nav-cta {
   padding: 12px 17px;
   border-radius: 5px;
@@ -144,6 +184,8 @@ button {
   background-color: blue;
 }
 
+/* Mobile menu button.
+   Hidden on desktop and displayed at smaller screen widths. */
 .menu-btn {
   display: none;
   border: 0;
@@ -153,64 +195,43 @@ button {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* =========================================
-   MAREVA - FULL SCREEN BACKGROUND HERO
-========================================= */
+/* =========================================================
+   5. HOMEPAGE HERO
+   Full-screen background image with a dark overlay.
+========================================================= */
 
 .hero {
-  position: relative;
+  position: relative;          /* Allows positioning child elements */
   width: 100%;
-  height: 100vh;
-  height: 100svh;
+  height: 100vh;               /* Standard viewport height */
+  height: 100svh;              /* More accurate mobile viewport height */
   min-height: 650px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: hidden;            /* Hides content outside the hero */
   padding: 0;
+
   background-color: #111;
+
+  /* First layer darkens the image.
+     Second layer is the actual background photograph. */
   background-image:
-    linear-gradient(
-      rgba(0, 0, 0, 0.48),
-      rgba(0, 0, 0, 0.48)
-    ),
-    url("https://img.freepik.com/premium-photo/grayscale-shot-bridges-with-glass-windows-connecting-two-buildings-each-other_926199-2011420.jpg?w=1480");
+    linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)),
+    url("https://images.pexels.com/photos/3353237/pexels-photo-3353237.jpeg");
+
   background-position: center center;
-  background-size: cover;
+  background-size: cover;      /* Fills the entire hero area */
   background-repeat: no-repeat;
   color: #fff;
 }
 
-/* Remove previous decorative background */
+/* Disables the previous decorative hero background element. */
 .hero::before {
   display: none;
 }
 
-/* Keep dark overlay */
+/* Additional dark gradient overlay above the background image. */
 .hero::after {
   content: "";
   position: absolute;
@@ -224,20 +245,24 @@ button {
   z-index: 1;
 }
 
-/* Hide old image card */
+/* Hides older hero image/card elements.
+   !important ensures these elements stay hidden. */
 .hero .hero-art,
 .hero .hero-art-image,
 .hero .hero-image {
   display: none !important;
 }
 
-/* =========================================
-   CONTENT
-========================================= */
 
+/* =========================================================
+   6. HERO CONTENT LAYOUT
+   Positions the heading, description, and buttons.
+========================================================= */
+
+/* Main content wrapper inside the hero. */
 .hero-grid {
   position: relative;
-  z-index: 2;
+  z-index: 2;                  /* Places text above the overlays */
   width: 100%;
   max-width: 1200px;
   height: 100%;
@@ -249,22 +274,27 @@ button {
   padding: 30px;
 }
 
+/* Limits the width of the main hero content. */
 .hero-grid > div:first-child {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
 }
 
-/* =========================================
-   TYPOGRAPHY
-========================================= */
 
+/* =========================================================
+   7. TYPOGRAPHY
+   Global heading font and homepage hero text.
+========================================================= */
+
+/* Uses Manrope for all main headings. */
 h1,
 h2,
 h3 {
   font-family: Manrope, sans-serif;
 }
 
+/* Main homepage heading. */
 .hero h1 {
   font-size: clamp(46px, 6.2vw, 76px);
   line-height: 1.04;
@@ -275,11 +305,13 @@ h3 {
   color: #fff;
 }
 
+/* Highlights emphasised words inside the hero heading. */
 .hero h1 em {
   font-style: normal;
   color: var(--gold2);
 }
 
+/* Supporting paragraph beneath the main heading. */
 .hero-copy {
   max-width: 530px;
   margin: 0 auto;
@@ -288,7 +320,7 @@ h3 {
   line-height: 1.85;
 }
 
-/* Rotating heading word */
+/* Word that changes dynamically through JavaScript. */
 .rot {
   display: inline-block;
   transition:
@@ -296,15 +328,19 @@ h3 {
     transform 0.3s;
 }
 
+/* Hides the current word while it changes. */
 .rot.out {
   opacity: 0;
   transform: translateY(12px);
 }
 
-/* =========================================
-   BUTTONS
-========================================= */
 
+/* =========================================================
+   8. BUTTONS
+   Shared button appearance and individual button styles.
+========================================================= */
+
+/* Main reusable button class. */
 .actions {
   display: flex;
   justify-content: center;
@@ -314,6 +350,7 @@ h3 {
   margin-top: 30px;
 }
 
+/* Shared button layout, spacing, and animation. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -330,33 +367,41 @@ h3 {
     border 0.2s;
 }
 
+/* Moves buttons slightly upwards when hovered. */
 .btn:hover {
   transform: translateY(-3px);
 }
 
+/* Main accent-coloured button. */
 .btn-gold {
   background: var(--gold);
   color: #121212;
 }
 
+/* Changes the accent colour on hover. */
 .btn-gold:hover {
   background: var(--gold2);
 }
 
+/* Transparent button designed for dark backgrounds. */
 .btn-light {
   border-color: rgba(255, 255, 255, 0.35);
   color: #fff;
 }
 
+/* Inverts the light button's appearance on hover. */
 .btn-light:hover {
   background-color: white;
   color: var(--navy);
 }
 
-/* =========================================
-   FLOATING DOTS
-========================================= */
 
+/* =========================================================
+   9. FLOATING HERO DOTS
+   Decorative dots positioned over the hero background.
+========================================================= */
+
+/* Covers the hero without affecting mouse interaction. */
 .hero .dots {
   position: absolute;
   inset: 0;
@@ -364,25 +409,32 @@ h3 {
   pointer-events: none;
 }
 
+/* Allows individual dots to be positioned independently. */
 .hero .dots i {
   position: absolute;
 }
 
-/* =========================================
-   TABLET
-========================================= */
+
+/* =========================================================
+   10. HERO TABLET RESPONSIVENESS
+========================================================= */
 
 @media (max-width: 900px) {
+
+  /* Slightly adjusts the heading size on tablets. */
   .hero h1 {
     font-size: clamp(44px, 7vw, 65px);
   }
 }
 
-/* =========================================
-   MOBILE - FULL SCREEN BACKGROUND
-========================================= */
+
+/* =========================================================
+   11. HERO MOBILE RESPONSIVENESS
+========================================================= */
 
 @media (max-width: 768px) {
+
+  /* Adjusts the hero to fit smaller screens. */
   section.hero#home {
     width: 100%;
     height: calc(100svh - 65px);
@@ -392,6 +444,7 @@ h3 {
     background-size: cover;
   }
 
+  /* Keeps hero content centred on mobile. */
   .hero-grid {
     width: 100%;
     height: 100%;
@@ -402,6 +455,7 @@ h3 {
     max-width: 550px;
   }
 
+  /* Reduces heading size and adjusts line spacing. */
   .hero h1 {
     font-size: clamp(38px, 9vw, 54px);
     line-height: 1.12;
@@ -409,109 +463,38 @@ h3 {
     margin-bottom: 22px;
   }
 
+  /* Makes the description easier to read on smaller screens. */
   .hero-copy {
     font-size: 14px;
     line-height: 1.75;
   }
 
+  /* Adjusts the button group for mobile. */
   .hero .actions {
     justify-content: center;
     gap: 10px;
     margin-top: 25px;
   }
 
+  /* Removes decorative dots on mobile. */
   .hero .dots {
     display: none;
   }
 }
 
 
+/* =========================================================
+   12. TRUST STRIP
+   Small information bar directly below the hero.
+========================================================= */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Trust strip immediately below the hero. */
 .trust {
   padding: 24px 0;
   background: #ffffff;
   border-bottom: 1px solid var(--line);
 }
 
+/* Arranges trust indicators in one flexible row. */
 .trust-inner {
   display: flex;
   align-items: center;
@@ -520,6 +503,7 @@ h3 {
   flex-wrap: wrap;
 }
 
+/* Small introductory label. */
 .trust-label {
   font-size: 9px;
   letter-spacing: 0.18em;
@@ -527,17 +511,29 @@ h3 {
   color: #979797;
 }
 
+/* Individual trust indicators. */
 .trust-item {
   font: 700 11px Manrope;
   color: #808080;
   letter-spacing: 0.08em;
 }
 
+
+/* =========================================================
+   13. GLOBAL SECTION SPACING
+========================================================= */
+
+/* Gives all HTML sections consistent vertical spacing. */
 section {
   padding: 94px 0;
 }
 
-/* Shared section headings and introductory copy. */
+
+/* =========================================================
+   14. SECTION HEADINGS
+   Shared heading layout used across website sections.
+========================================================= */
+
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -546,10 +542,12 @@ section {
   margin-bottom: 42px;
 }
 
+/* Small uppercase section label. */
 .kicker {
   color: #1334ec;
 }
 
+/* Main headings inside sections and introductory areas. */
 .section-head h2,
 .intro h2 {
   font-size: clamp(34px, 4vw, 49px);
@@ -559,6 +557,7 @@ section {
   max-width: 650px;
 }
 
+/* Supporting paragraph alongside section headings. */
 .section-head > p {
   max-width: 390px;
   color: var(--muted);
@@ -568,20 +567,33 @@ section {
 }
 
 
-/* ==========================================
-   MAREVA —  SERVICES
-========================================== */
+/* =========================================================
+   15. SERVICES SECTION
+   Dark section containing the service cards.
+========================================================= */
 
+/* Main services section background and stacking context. */
 .services {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #0e0e0e;
-  color: #ffffff;
+  background:
+    radial-gradient(
+      ellipse at bottom left,
+      rgb(255, 255, 255) 0%,
+      rgba(255, 255, 255, 0.993) 30%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #131111 0%,
+      #7272723b 55%,
+      #ffffff 100%
+    );
+  color: #222222;
 }
 
-
-/* Service grid */
+/* Three-column service card layout on larger screens. */
 .service-grid {
   position: relative;
   display: grid;
@@ -589,7 +601,7 @@ section {
   gap: 12px;
 }
 
-/* Service cards */
+/* Individual service card. */
 .service {
   --neon: #2f4bff;
 
@@ -605,31 +617,30 @@ section {
   flex-direction: column;
   align-items: flex-start;
 
-  background:
-    linear-gradient(
-      145deg,
-      rgba(19, 19, 19, .96),
-      rgba(10, 10, 10, .98)
-    );
+  /* Dark gradient gives the card depth. */
+  background: linear-gradient(
+    145deg,
+    rgba(19, 19, 19, 0.96),
+    rgba(10, 10, 10, 0.98)
+  );
 
-  border: 1px solid rgba(170, 170, 170, .15);
+  border: 1px solid rgba(170, 170, 170, 0.15);
   border-radius: 13px;
 
+  /* Inner highlight and external shadow. */
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .035),
-    0 12px 30px rgba(0, 0, 0, .15);
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 12px 30px rgba(0, 0, 0, 0.15);
 
+  /* Smooth card movement and colour changes. */
   transition:
-    transform .4s ease,
-    border-color .4s ease,
-    box-shadow .4s ease,
-    background .4s ease;
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
 }
 
-
-
-
-/* Number */
+/* Service number in the top-right corner. */
 .service-no {
   position: absolute;
   top: 19px;
@@ -638,19 +649,22 @@ section {
   font-family: monospace;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: .17em;
+  letter-spacing: 0.17em;
 
-  color: rgba(146, 162, 255, .55);
+  color: rgba(146, 162, 255, 0.55);
 
-  transition: color .4s ease, transform .4s ease;
+  transition:
+    color 0.4s ease,
+    transform 0.4s ease;
 }
 
+/* Changes the number when hovering over a service card. */
 .service:hover .service-no {
   color: #8d9dff;
   transform: translateY(-3px);
 }
 
-/* Icon */
+/* Icon container inside each service card. */
 .service-icon {
   width: 44px;
   height: 44px;
@@ -658,8 +672,8 @@ section {
   display: grid;
   place-items: center;
 
-  background: rgba(60, 89, 255, .09);
-  border: 1px solid rgba(60, 89, 255, .25);
+  background: rgba(60, 89, 255, 0.09);
+  border: 1px solid rgba(60, 89, 255, 0.25);
   border-radius: 12px;
 
   color: #8d9dff;
@@ -668,40 +682,41 @@ section {
   margin-bottom: 21px;
 
   box-shadow:
-    0 0 16px rgba(60, 89, 255, .06),
-    inset 0 0 12px rgba(60, 89, 255, .04);
+    0 0 16px rgba(60, 89, 255, 0.06),
+    inset 0 0 12px rgba(60, 89, 255, 0.04);
 
   transition:
-    transform .4s ease,
-    box-shadow .4s ease,
-    background .4s ease;
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
 }
 
+/* Enlarges and slightly rotates the icon on hover. */
 .service:hover .service-icon {
   transform: scale(1.06) rotate(-4deg);
 
-  background: rgba(60, 89, 255, .15);
+  background: rgba(60, 89, 255, 0.15);
 
   box-shadow:
-    0 0 22px rgba(60, 89, 255, .17),
-    inset 0 0 12px rgba(60, 89, 255, .08);
+    0 0 22px rgba(60, 89, 255, 0.17),
+    inset 0 0 12px rgba(60, 89, 255, 0.08);
 }
 
-/* Heading */
+/* Service card heading. */
 .service h3 {
   color: #f1efec;
 
   font-size: 25px;
   font-weight: 650;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   line-height: 1.3;
 
   margin: 0 0 9px;
 }
 
-/* Description */
+/* Service card description. */
 .service p {
-  color: rgba(229, 229, 229, .64);
+  color: rgba(229, 229, 229, 0.64);
 
   font-size: 12px;
   line-height: 1.7;
@@ -710,7 +725,7 @@ section {
   max-width: 320px;
 }
 
-/* More link */
+/* Link at the bottom of each service card. */
 .service .more {
   margin-top: auto;
   padding-top: 17px;
@@ -723,25 +738,28 @@ section {
 
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 
-  transition: gap .3s ease, color .3s ease;
+  transition:
+    gap 0.3s ease,
+    color 0.3s ease;
 }
 
+/* Moves the link arrow/spacing on hover. */
 .service:hover .more {
   gap: 15px;
   color: #ffffff;
 }
 
-/* Tablet */
+/* Two-column service layout on tablets. */
 @media (max-width: 900px) {
   .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Mobile */
+/* Single-column service layout on mobile. */
 @media (max-width: 600px) {
   .service-grid {
     grid-template-columns: 1fr;
@@ -764,7 +782,7 @@ section {
   }
 }
 
-/* Accessibility */
+/* Disables service card transitions for reduced-motion users. */
 @media (prefers-reduced-motion: reduce) {
   .service,
   .service::before,
@@ -777,19 +795,25 @@ section {
 }
 
 
-/* Industry tabs, information panel, and feature list. */
+/* =========================================================
+   16. INDUSTRIES SECTION
+   Industry tabs and the information panel.
+========================================================= */
+
+/* White background behind the industry content. */
 .industries {
   background: #ffffff;
 }
 
+/* Row of industry selection tabs. */
 .ind-tabs {
-  display:flex;
+  display: flex;
   gap: 15px;
   flex-wrap: wrap;
   margin-bottom: 24px;
-  
 }
 
+/* Main industry information panel. */
 .ind-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -803,6 +827,7 @@ section {
   font-size: 40px;
 }
 
+/* Industry panel heading. */
 .ind-panel h3 {
   font-size: 19px;
   letter-spacing: -0.03em;
@@ -810,6 +835,7 @@ section {
   margin: 0 0 12px;
 }
 
+/* Industry panel description. */
 .ind-panel p {
   font-size: 13px;
   line-height: 1.85;
@@ -817,12 +843,14 @@ section {
   margin: 0 0 22px;
 }
 
+/* Removes default list styling. */
 .ind-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* Individual features in the industry list. */
 .ind-list li {
   font-size: 13px;
   color: #4d4d4d;
@@ -833,8 +861,7 @@ section {
   line-height: 1.5;
 }
 
-
-
+/* Reusable fade-in animation. */
 @keyframes fade {
   from {
     opacity: 0;
@@ -847,8 +874,13 @@ section {
   }
 }
 
-/* ============ INDUSTRY BACKGROUNDS ============ */
 
+/* =========================================================
+   17. INDUSTRY BACKGROUND IMAGES
+   Each selected industry receives its own background image.
+========================================================= */
+
+/* Shared background image settings. */
 #indPanel .ind-panel {
   position: relative;
   overflow: hidden;
@@ -858,29 +890,30 @@ section {
   background-position: center;
   background-repeat: no-repeat;
   min-height: 390px;
-  
 }
 
-/* Soft overlay for readable text */
+/* Dark gradient overlay improves text readability. */
 #indPanel .ind-panel::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: linear-gradient(
-  90deg,
-  rgba(0, 0, 0, 0.95) 0%,
-  rgba(0, 0, 0, 0.75) 25%,
-  rgba(0, 0, 0, 0.35) 50%,
-  rgba(0, 0, 0, 0.08) 70%,
-  rgba(0, 0, 0, 0) 100%
-);
+    90deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.75) 25%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.08) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
   min-height: 30px;
 }
 
-/* Background for each industry */
+/* The :has() selector checks which industry button is present.
+   It then selects the corresponding background image. */
+
 #indPanel:has([data-indcta="hotel"]) .ind-panel {
-  background-image: url("https://images.trvl-media.com/lodging/133000000/132430000/132424100/132424025/48133123.jpg?impolicy=fcrop&w=1200&h=800")
+  background-image: url("https://images.trvl-media.com/lodging/133000000/132430000/132424100/132424025/48133123.jpg?impolicy=fcrop&w=1200&h=800");
 }
 
 #indPanel:has([data-indcta="clinic"]) .ind-panel {
@@ -903,7 +936,7 @@ section {
   background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-gc67vGxzoJHvxQYU6veERXwcNFQ-Mi3jBbiCZzFHOny6uCgqJ8vvj-A&s=10");
 }
 
-/* Text colours */
+/* Makes all industry panel text white. */
 #indPanel .ind-panel,
 #indPanel .ind-panel h3,
 #indPanel .ind-panel p,
@@ -911,13 +944,16 @@ section {
   color: #ffffff;
 }
 
+/* Glass-style background behind the feature list. */
 #indPanel .ind-panel .ind-list {
-  background: rgba(255, 255, 255, .12);
-  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   height: 280px;
 }
+
+/* Overrides the previous list background and border. */
 #indPanel .ind-list {
   background: transparent;
   border: none;
@@ -928,24 +964,49 @@ section {
   box-shadow: none;
 }
 
+/* Individual industry list items. */
 #indPanel .ind-list li {
   border: none;
   background: transparent;
   color: #ffffff;
 }
 
+/* Industry panel call-to-action button. */
 #indPanel .ind-panel .btn {
   background: #2f4bff;
   color: #111111;
 }
 
 
+/* =========================================================
+   18. PORTFOLIO SECTION
+   Project filters, website previews, and project information.
+========================================================= */
 
-/* Portfolio filters, project previews, and project metadata. */
+/* Portfolio section background. */
 .work {
-  background: #f0f0f0;
+  position: relative;
+isolation: isolate;
+overflow: hidden;
+
+background:
+  radial-gradient(
+    ellipse at bottom left,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.932) 18%,
+    rgba(255, 255, 255, 0.35) 40%,
+    transparent 70%
+  ),
+  linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #ffffff 30%,
+    #ffffff 70%,
+    #5a5a5a 100%
+  );
 }
 
+/* Portfolio category filter buttons. */
 .filters {
   display: flex;
   gap: 8px;
@@ -953,6 +1014,7 @@ section {
   margin: -12px 0 27px;
 }
 
+/* Individual filter button. */
 .filter {
   border: 1px solid #dedede;
   background: transparent;
@@ -963,6 +1025,7 @@ section {
   font-weight: 700;
 }
 
+/* Active filter and hover appearance. */
 .filter.active,
 .filter:hover {
   background: var(--navy);
@@ -970,17 +1033,20 @@ section {
   border-color: var(--navy);
 }
 
+/* Two-column portfolio grid with a wider first column. */
 .work-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 18px;
 }
 
+/* Individual clickable project. */
 .project {
   min-width: 0;
   cursor: pointer;
 }
 
+/* Project preview area. */
 .project-art {
   height: 275px;
   border-radius: 14px;
@@ -994,11 +1060,13 @@ section {
     box-shadow 0.25s;
 }
 
+/* Lifts the project preview on hover. */
 .project:hover .project-art {
   transform: translateY(-4px);
   box-shadow: var(--shadow);
 }
 
+/* Different preview backgrounds for individual projects. */
 .project:nth-child(2) .project-art {
   background: linear-gradient(135deg, #8597ff, #e9e6e1);
 }
@@ -1011,6 +1079,7 @@ section {
   background: linear-gradient(135deg, #d8d4cc, #eeece8);
 }
 
+/* Fake browser window used to illustrate a website preview. */
 .browser {
   position: absolute;
   left: 10%;
@@ -1023,6 +1092,7 @@ section {
   padding: 13px;
 }
 
+/* Browser toolbar at the top of the preview. */
 .browser-bar {
   display: flex;
   gap: 4px;
@@ -1030,6 +1100,7 @@ section {
   padding-bottom: 9px;
 }
 
+/* Small circles representing browser controls. */
 .browser-bar i {
   width: 5px;
   height: 5px;
@@ -1037,6 +1108,7 @@ section {
   background: #cecece;
 }
 
+/* Layout of the mock website preview. */
 .site-mock {
   display: grid;
   grid-template-columns: 1fr 0.8fr;
@@ -1044,6 +1116,7 @@ section {
   padding: 18px 8px;
 }
 
+/* Mock website heading. */
 .mock-copy b {
   display: block;
   font: 800 19px Manrope;
@@ -1052,6 +1125,7 @@ section {
   max-width: 180px;
 }
 
+/* Grey placeholder line representing text. */
 .mock-copy span {
   display: block;
   width: 80%;
@@ -1061,6 +1135,7 @@ section {
   margin-top: 9px;
 }
 
+/* Small accent-coloured mock button. */
 .mock-copy em {
   display: block;
   width: 55px;
@@ -1070,12 +1145,14 @@ section {
   margin-top: 14px;
 }
 
+/* Placeholder image in the mock website. */
 .mock-photo {
   height: 105px;
   border-radius: 5px;
   background: linear-gradient(140deg, #c4c4c4, #858585);
 }
 
+/* Different mock image gradients for each project. */
 .project:nth-child(2) .mock-photo {
   background: linear-gradient(140deg, #3755ff, #d7d3ca);
 }
@@ -1088,6 +1165,7 @@ section {
   background: linear-gradient(140deg, #7b8fff, #e8e6e1);
 }
 
+/* Project title and category information. */
 .project-info {
   display: flex;
   justify-content: space-between;
@@ -1106,6 +1184,7 @@ section {
   margin: 0;
 }
 
+/* Small category label beside the project information. */
 .project-tag {
   font-size: 9px;
   color: #1334ec;
@@ -1114,27 +1193,37 @@ section {
   border-radius: 20px;
 }
 
+/* Hides projects excluded by the active filter. */
 .project.hidden {
   display: none;
 }
 
+/* Additional note beneath the portfolio grid. */
 .portfolio-note {
   font-size: 10px;
   color: #828282;
   margin-top: 20px;
 }
 
-/* Process steps and their expandable call to action. */
+
+/* =========================================================
+   19. PROCESS SECTION
+   Displays the steps involved in working with MAREVA.
+========================================================= */
+
+/* White process section background. */
 .process {
   background: #ffffff;
 }
 
+/* Two-column layout: introduction and process steps. */
 .process-grid {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: 85px;
 }
 
+/* Introductory paragraph. */
 .intro p {
   font-size: 13px;
   line-height: 1.9;
@@ -1142,10 +1231,12 @@ section {
   max-width: 370px;
 }
 
+/* Container for all process steps. */
 .steps {
   border-top: 1px solid var(--line);
 }
 
+/* Individual clickable process step. */
 .step {
   display: grid;
   grid-template-columns: 52px 1fr;
@@ -1162,16 +1253,19 @@ section {
   color: var(--ink);
 }
 
+/* Step number. */
 .step-no {
   font: 600 13px Manrope;
   color: #1334ec;
 }
 
+/* Step heading. */
 .step h3 {
   font-size: 16px;
   margin: 0 0 6px;
 }
 
+/* Step description. */
 .step p {
   font-size: 12px;
   line-height: 1.75;
@@ -1179,6 +1273,8 @@ section {
   margin: 0;
 }
 
+/* Hidden call-to-action text inside each step.
+   max-height and opacity create the expanding effect. */
 .step .get {
   max-height: 0;
   overflow: hidden;
@@ -1193,22 +1289,31 @@ section {
   margin-top: 0;
 }
 
+/* Reveals the call-to-action when a step has the open class. */
 .step.open .get {
   max-height: 30px;
   opacity: 1;
   margin-top: 10px;
 }
 
+/* Highlights the heading of the expanded step. */
 .step.open h3 {
   color: var(--blue2);
 }
 
-/* Pricing cards and featured-plan styling. */
+
+/* =========================================================
+   20. PRICING SECTION
+   Pricing cards and featured plan.
+========================================================= */
+
+/* Dark pricing section. */
 .pricing {
   background: var(--navy);
   color: #ffffff;
 }
 
+/* Supporting heading text in the dark pricing section. */
 .pricing .section-head > p {
   color: #c3c3c3;
 }
@@ -1217,12 +1322,14 @@ section {
   color: #ffffff;
 }
 
+/* Three pricing cards in one row. */
 .price-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
 }
 
+/* Individual pricing card. */
 .price-card {
   background: #181818;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1233,6 +1340,7 @@ section {
   min-height: 310px;
 }
 
+/* Emphasised pricing card. */
 .price-card.featured {
   background: #f5f4f2;
   color: var(--navy);
@@ -1240,6 +1348,7 @@ section {
   transform: translateY(-8px);
 }
 
+/* Small label above the plan name. */
 .price-label {
   font-size: 9px;
   text-transform: uppercase;
@@ -1252,11 +1361,13 @@ section {
   color: #1334ec;
 }
 
+/* Plan title. */
 .price-card h3 {
   font-size: 22px;
   margin: 12px 0 8px;
 }
 
+/* Plan description. */
 .price-card p {
   font-size: 12px;
   line-height: 1.75;
@@ -1268,17 +1379,20 @@ section {
   color: #767676;
 }
 
+/* Main price amount. */
 .price-amount {
   font: 700 21px Manrope;
   margin: 0 0 17px;
 }
 
+/* Removes default list spacing and markers. */
 .price-card ul {
   padding: 0;
   margin: 0 0 23px;
   list-style: none;
 }
 
+/* Individual pricing plan feature. */
 .price-card li {
   font-size: 11px;
   color: #dbdbdb;
@@ -1286,11 +1400,13 @@ section {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* Darker feature text inside the featured card. */
 .featured li {
   color: #4d4d4d;
   border-color: #e6e3dd;
 }
 
+/* Adds a checkmark before every feature. */
 .price-card li:before {
   content: "✓";
   color: var(--gold2);
@@ -1301,10 +1417,12 @@ section {
   color: #1334ec;
 }
 
+/* Pushes the pricing button to the bottom of the card. */
 .price-card .btn {
   margin-top: auto;
 }
 
+/* Appearance of buttons in non-featured cards. */
 .price-card:not(.featured) .btn {
   border-color: rgba(255, 255, 255, 0.3);
   color: #ffffff;
@@ -1315,17 +1433,26 @@ section {
   color: var(--gold2);
 }
 
+/* Additional pricing note. */
 .price-note {
   font-size: 14px;
   color: #bbbbbb;
   margin-top: 28px;
 }
 
-/* Multi-step quote form, choices, navigation, and estimate panel. */
+
+/* =========================================================
+   21. QUOTE CALCULATOR
+   Multi-step form, options, progress bar, and estimate panel.
+========================================================= */
+
+/* Light background behind the quote calculator. */
 .quote {
   background: var(--pale);
 }
 
+/* Main calculator layout.
+   The form is wider than the estimate panel. */
 .wizard {
   display: grid;
   grid-template-columns: 1.45fr 0.75fr;
@@ -1333,6 +1460,7 @@ section {
   align-items: start;
 }
 
+/* Main form container. */
 .wiz-main {
   background: #ffffff;
   border: 1px solid var(--line);
@@ -1341,12 +1469,14 @@ section {
   min-height: 420px;
 }
 
+/* Horizontal progress indicators. */
 .wiz-steps {
   display: flex;
   gap: 6px;
   margin-bottom: 26px;
 }
 
+/* Information box showing the selected pricing plan. */
 .selected-plan-note {
   margin: -8px 0 22px;
   padding: 12px 14px;
@@ -1363,6 +1493,7 @@ section {
   flex-wrap: wrap;
 }
 
+/* Label inside the selected plan note. */
 .selected-plan-note span {
   color: var(--muted);
   font-size: 9px;
@@ -1371,6 +1502,7 @@ section {
   text-transform: uppercase;
 }
 
+/* Selected plan name. */
 .selected-plan-note strong {
   color: var(--navy);
   font:
@@ -1378,6 +1510,7 @@ section {
     sans-serif;
 }
 
+/* Supporting plan information. */
 .selected-plan-note p {
   margin: 4px 0 0;
   color: var(--muted);
@@ -1385,6 +1518,7 @@ section {
   line-height: 1.5;
 }
 
+/* Individual progress bar segment. */
 .wiz-step {
   flex: 1;
   height: 4px;
@@ -1393,16 +1527,19 @@ section {
   transition: background 0.3s;
 }
 
+/* Marks completed steps. */
 .wiz-step.done {
   background: var(--gold);
 }
 
+/* Calculator step heading. */
 .wiz-title {
   font: 700 21px Manrope;
   letter-spacing: -0.02em;
   margin: 0 0 6px;
 }
 
+/* Supporting description for the current step. */
 .wiz-sub {
   font-size: 12px;
   color: var(--muted);
@@ -1410,12 +1547,14 @@ section {
   line-height: 1.7;
 }
 
+/* Grid containing selectable quote options. */
 .choice-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
 }
 
+/* Individual selectable option. */
 .choice {
   display: flex;
   flex-direction: column;
@@ -1438,16 +1577,19 @@ section {
   color: var(--muted);
 }
 
+/* Highlights an option when hovered. */
 .choice:hover {
   border-color: #788cff;
 }
 
+/* Appearance of the selected option. */
 .choice.sel {
   border-color: var(--gold);
   background: #f7f6f4;
   box-shadow: 0 0 0 3px rgba(50, 81, 255, 0.15);
 }
 
+/* Horizontal group of segmented choices. */
 .seg {
   display: flex;
   gap: 8px;
@@ -1459,6 +1601,7 @@ section {
   padding: 12px;
 }
 
+/* Labels above optional inputs. */
 .opt-label {
   font: 700 12px Manrope;
   margin: 24px 0 10px;
@@ -1467,15 +1610,18 @@ section {
   color: var(--navy);
 }
 
+/* Output value beside the input label. */
 .opt-label output {
   color: #1334ec;
 }
 
+/* Range slider styling. */
 .wiz-main input[type="range"] {
   width: 100%;
   accent-color: #2f4bff;
 }
 
+/* Previous/next button row. */
 .wiz-nav {
   display: flex;
   justify-content: space-between;
@@ -1485,11 +1631,13 @@ section {
   flex-wrap: wrap;
 }
 
+/* Makes disabled buttons look inactive. */
 .btn:disabled {
   opacity: 0.4;
   pointer-events: none;
 }
 
+/* Dark primary calculator button. */
 .btn-navy {
   background: var(--navy);
   color: #ffffff;
@@ -1499,6 +1647,7 @@ section {
   background: var(--blue);
 }
 
+/* Secondary transparent button. */
 .btn-ghost {
   border-color: #dadada;
   color: #000000;
@@ -1511,6 +1660,7 @@ section {
   color: var(--navy);
 }
 
+/* Sticky price estimate panel on desktop. */
 .estimate {
   background: var(--navy);
   color: #ffffff;
@@ -1520,6 +1670,7 @@ section {
   top: 100px;
 }
 
+/* Small estimate heading. */
 .estimate small {
   font-size: 9px;
   letter-spacing: 0.18em;
@@ -1528,24 +1679,28 @@ section {
   font-weight: 700;
 }
 
+/* Estimated price amount. */
 .est-amt {
   font: 700 31px Manrope;
   margin: 12px 0 4px;
   letter-spacing: -0.03em;
 }
 
+/* Appearance when no estimate is available. */
 .est-amt.empty {
   color: #949494;
   font-size: 20px;
   letter-spacing: 0;
 }
 
+/* Short explanation below the estimate. */
 .est-sub {
   font-size: 11px;
   color: #c3c3c3;
   min-height: 16px;
 }
 
+/* Summary of selected options. */
 .est-list {
   list-style: none;
   padding: 0;
@@ -1560,6 +1715,7 @@ section {
   line-height: 1.5;
 }
 
+/* Disclaimer beneath the estimate. */
 .est-note {
   font-size: 10px;
   line-height: 1.7;
@@ -1567,6 +1723,7 @@ section {
   margin: 0;
 }
 
+/* Button that resets the calculator. */
 .est-reset {
   background: none;
   border: 0;
@@ -1577,18 +1734,23 @@ section {
   padding: 0;
 }
 
-
-#quoteWa{
+/* WhatsApp submission button inside the quote calculator. */
+#quoteWa {
   color: #ffffff;
   background: rgba(1, 196, 105, 0.877);
 }
 
 
-/* About section, including the flipping image card and value list. */
+/* =========================================================
+   22. ABOUT SECTION
+   Flipping card, image, description, and values.
+========================================================= */
+
 .about {
   background: var(--paper);
 }
 
+/* Two-column About section. */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1596,12 +1758,14 @@ section {
   align-items: center;
 }
 
+/* Container that provides 3D perspective for the flip card. */
 .about-panel {
   min-height: 300px;
   position: relative;
   perspective: 1200px;
 }
 
+/* Inner element that rotates when the card is flipped. */
 .about-flip-inner {
   position: relative;
   min-height: 300px;
@@ -1609,16 +1773,19 @@ section {
   transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Rotates the card when JavaScript adds the is-flipped class. */
 .about-panel.is-flipped .about-flip-inner {
   transform: rotateY(180deg);
 }
 
+/* Small hover movement when the device supports hover. */
 @media (hover: hover) {
   #aboutFlipCard:hover {
     transform: translateY(-3px);
   }
 }
 
+/* Shared styling for the front and back card faces. */
 .about-panel-face {
   position: absolute;
   inset: 0;
@@ -1629,10 +1796,12 @@ section {
   -webkit-backface-visibility: hidden;
 }
 
+/* Front side of the About card. */
 .about-panel-front {
   background: #ececec;
 }
 
+/* Large decorative M behind the front card content. */
 .about-panel-front:after {
   content: "M";
   position: absolute;
@@ -1642,6 +1811,7 @@ section {
   color: rgba(30, 30, 30, 0.08);
 }
 
+/* Back side of the card, containing an image. */
 .about-panel-back {
   display: grid;
   place-items: center;
@@ -1650,6 +1820,7 @@ section {
   background: #ffffff;
 }
 
+/* Makes the back-side image fill the card. */
 .about-panel-back img {
   display: block;
   width: 100%;
@@ -1657,6 +1828,7 @@ section {
   object-fit: cover;
 }
 
+/* About card heading. */
 .about-panel h3 {
   font-size: 26px;
   line-height: 1.2;
@@ -1665,11 +1837,13 @@ section {
   z-index: 1;
 }
 
+/* Keyboard focus outline for the interactive card. */
 .about-panel:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
+/* About card description. */
 .about-panel p {
   font-size: 12px;
   line-height: 1.8;
@@ -1679,12 +1853,14 @@ section {
   z-index: 1;
 }
 
+/* Paragraph in the main About text area. */
 .about-copy p {
   font-size: 13px;
   line-height: 1.9;
   color: var(--muted);
 }
 
+/* Flexible row of company values. */
 .values {
   display: flex;
   gap: 22px;
@@ -1692,6 +1868,7 @@ section {
   margin-top: 24px;
 }
 
+/* Individual company value label. */
 .value {
   font: 700 10px Manrope;
   color: var(--blue);
@@ -1699,22 +1876,30 @@ section {
   padding-left: 9px;
 }
 
-/* Searchable, expandable frequently asked questions. */
+
+/* =========================================================
+   23. FAQ SECTION
+   Searchable questions with expandable answers.
+========================================================= */
+
 .faq {
   background: #ffffff;
 }
 
+/* Main list of FAQ entries. */
 .faq-list {
   max-width: 850px;
   margin: auto;
   border-top: 1px solid var(--line);
 }
 
+/* Search input container. */
 .faq-search {
   max-width: 850px;
   margin: 0 auto 22px;
 }
 
+/* FAQ search input. */
 .faq-search input {
   width: 100%;
   border: 1px solid #dce0df;
@@ -1726,10 +1911,12 @@ section {
   color: var(--ink);
 }
 
+/* Highlights the search input when selected. */
 .faq-search input:focus {
   border-color: var(--gold);
 }
 
+/* Message displayed when no questions match the search. */
 .faq-none {
   padding: 26px 0;
   font-size: 12px;
@@ -1741,10 +1928,12 @@ section {
   font-weight: 700;
 }
 
+/* Individual FAQ item. */
 .faq-item {
   border-bottom: 1px solid var(--line);
 }
 
+/* Clickable FAQ question row. */
 .faq-q {
   width: 100%;
   display: flex;
@@ -1758,12 +1947,15 @@ section {
   font: 700 14px Manrope;
 }
 
+/* Plus icon at the end of each question. */
 .faq-q span:last-child {
   color: #1334ec;
   font-size: 19px;
   transition: transform 0.2s;
 }
 
+/* Collapsed answer.
+   Grid rows animate the answer's opening and closing. */
 .faq-a {
   display: grid;
   grid-template-rows: 0fr;
@@ -1774,6 +1966,7 @@ section {
   overflow: hidden;
 }
 
+/* FAQ answer text. */
 .faq-a p {
   font-size: 12px;
   line-height: 1.8;
@@ -1782,24 +1975,32 @@ section {
   padding: 0 35px 0 0;
 }
 
+/* Expands the answer when the FAQ item has the open class. */
 .faq-item.open .faq-a {
   grid-template-rows: 1fr;
 }
 
+/* Adds bottom spacing when an answer is expanded. */
 .faq-item.open .faq-a p {
   padding-bottom: 20px;
 }
 
+/* Rotates the plus icon when the answer is open. */
 .faq-item.open .faq-q span:last-child {
   transform: rotate(45deg);
 }
 
-/* Contact call-to-action banner. */
+
+/* =========================================================
+   24. CONTACT CTA BANNER
+========================================================= */
+
 .cta {
   background: #ececec;
   padding: 66px 0;
 }
 
+/* Places CTA text and button on opposite sides. */
 .cta-inner {
   display: flex;
   justify-content: space-between;
@@ -1820,17 +2021,24 @@ section {
   margin: 0;
 }
 
-/* Contact information, enquiry forms, and form controls. */
+
+/* =========================================================
+   25. CONTACT SECTION
+   Contact details, form tabs, fields, and buttons.
+========================================================= */
+
 .contact {
   background: var(--paper);
 }
 
+/* Two-column layout for contact information and form. */
 .contact-grid {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: 75px;
 }
 
+/* Contact section heading. */
 .contact-copy h2 {
   font-size: clamp(35px, 4vw, 48px);
   line-height: 1.1;
@@ -1838,12 +2046,14 @@ section {
   margin: 15px 0;
 }
 
+/* Contact introduction. */
 .contact-copy p {
   font-size: 13px;
   line-height: 1.8;
   color: var(--muted);
 }
 
+/* Contact details area. */
 .contact-detail {
   margin-top: 28px;
   padding-top: 20px;
@@ -1853,6 +2063,7 @@ section {
   color: #828282;
 }
 
+/* Direct email and contact links. */
 .direct {
   margin-top: 14px;
   display: flex;
@@ -1869,6 +2080,7 @@ section {
   color: #1334ec;
 }
 
+/* Tabs for switching between contact forms. */
 .tabs {
   display: flex;
   gap: 8px;
@@ -1876,26 +2088,31 @@ section {
   flex-wrap: wrap;
 }
 
+/* Two-column contact form layout. */
 .contact-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 15px;
 }
 
+/* Completely hides an inactive contact form. */
 .contact-form[hidden] {
   display: none;
 }
 
+/* Individual form field wrapper. */
 .field {
   display: flex;
   flex-direction: column;
   gap: 7px;
 }
 
+/* Makes selected fields span the entire form width. */
 .field.full {
   grid-column: 1/-1;
 }
 
+/* Labels above input fields. */
 .field label,
 .field .lbl {
   font-size: 10px;
@@ -1903,6 +2120,7 @@ section {
   color: #4e4e4e;
 }
 
+/* Shared appearance of text inputs, dropdowns, and textareas. */
 .field input,
 .field select,
 .field textarea {
@@ -1916,17 +2134,20 @@ section {
   font-size: 12px;
 }
 
+/* Highlights a field when the visitor selects it. */
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
   border-color: var(--gold);
 }
 
+/* Message field dimensions and resizing behavior. */
 .field textarea {
   min-height: 115px;
   resize: vertical;
 }
 
+/* Small information note beneath the form. */
 .form-note {
   font-size: 10px;
   line-height: 1.6;
@@ -1935,12 +2156,15 @@ section {
   grid-column: 1/-1;
 }
 
+/* Row of form action buttons. */
 .btn-row {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
 
+/* Honeypot field used as an anti-spam measure.
+   It is moved off-screen so normal visitors cannot see it. */
 .hp {
   position: absolute;
   left: -9999px;
@@ -1949,6 +2173,7 @@ section {
   opacity: 0;
 }
 
+/* Small selectable category chips. */
 .chips {
   display: flex;
   gap: 8px;
@@ -1963,6 +2188,7 @@ section {
   background: var(--navy);
 }
 
+/* Secondary text inside a chip. */
 .chips .filter small {
   display: block;
   font-size: 9px;
@@ -1971,13 +2197,19 @@ section {
   margin-top: 2px;
 }
 
-/* Site footer and its navigation columns. */
+
+/* =========================================================
+   26. FOOTER
+   Footer branding and navigation columns.
+========================================================= */
+
 footer {
   background: #0e0e0e;
   color: #ffffff;
   padding: 52px 0 22px;
 }
 
+/* Main footer content row. */
 .footer-top {
   display: flex;
   justify-content: space-between;
@@ -1985,6 +2217,7 @@ footer {
   padding-bottom: 38px;
 }
 
+/* Footer brand description. */
 .footer-brand p {
   font-size: 11px;
   line-height: 1.8;
@@ -1992,11 +2225,13 @@ footer {
   max-width: 270px;
 }
 
+/* Footer navigation columns. */
 .footer-cols {
   display: flex;
   gap: 55px;
 }
 
+/* Footer column heading. */
 .footer-col h4 {
   font-size: 9px;
   text-transform: uppercase;
@@ -2005,6 +2240,7 @@ footer {
   margin: 0 0 15px;
 }
 
+/* Individual footer links. */
 .footer-col a {
   display: block;
   color: #c8c8c8;
@@ -2012,10 +2248,12 @@ footer {
   margin: 11px 0;
 }
 
+/* Footer link hover colour. */
 .footer-col a:hover {
   color: var(--gold2);
 }
 
+/* Bottom copyright and legal information row. */
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 18px;
@@ -2025,7 +2263,13 @@ footer {
   font-size: 9px;
 }
 
-/* Reusable scroll-reveal, reading progress, and language controls. */
+
+/* =========================================================
+   27. SCROLL REVEAL AND LANGUAGE CONTROLS
+========================================================= */
+
+/* Elements begin slightly below their final position and invisible.
+   JavaScript adds the visible class when they enter the viewport. */
 .reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -2034,11 +2278,13 @@ footer {
     transform 0.65s ease;
 }
 
+/* Final visible state of scroll-reveal elements. */
 .reveal.visible {
   opacity: 1;
   transform: none;
 }
 
+/* Thin reading-progress indicator at the top of the page. */
 .progress {
   position: fixed;
   top: 0;
@@ -2049,6 +2295,7 @@ footer {
   z-index: 70;
 }
 
+/* Language selector container. */
 .lang {
   display: flex;
   border: 1px solid #dadada;
@@ -2057,6 +2304,7 @@ footer {
   flex-shrink: 0;
 }
 
+/* Individual language buttons. */
 .lang button {
   border: 0;
   background: none;
@@ -2066,12 +2314,19 @@ footer {
   color: #535353;
 }
 
+/* Currently selected language. */
 .lang button.on {
   background: var(--navy);
   color: #ffffff;
 }
 
-/* Dialog window and close button. */
+
+/* =========================================================
+   28. MODAL WINDOW
+   Popup dialog and its content.
+========================================================= */
+
+/* Full-screen dark overlay behind the modal. */
 .modal {
   position: fixed;
   inset: 0;
@@ -2084,10 +2339,12 @@ footer {
   backdrop-filter: blur(6px);
 }
 
+/* Displays the modal when JavaScript adds the open class. */
 .modal.open {
   display: flex;
 }
 
+/* Main modal content box. */
 .modal-box {
   background: #ffffff;
   border-radius: 18px;
@@ -2101,6 +2358,7 @@ footer {
   animation: fade 0.3s;
 }
 
+/* Close button in the top-right corner. */
 .modal-x {
   position: absolute;
   right: 14px;
@@ -2112,6 +2370,7 @@ footer {
   line-height: 1;
 }
 
+/* Modal heading. */
 .modal-box h3 {
   font-size: 28px;
   letter-spacing: -0.03em;
@@ -2119,6 +2378,7 @@ footer {
   margin: 14px 0 10px;
 }
 
+/* Modal body text. */
 .modal-box > p,
 #modalBody > p {
   font-size: 13px;
@@ -2126,6 +2386,7 @@ footer {
   color: var(--muted);
 }
 
+/* Smaller uppercase heading inside the modal. */
 .modal-box h4 {
   font: 700 11px Manrope;
   letter-spacing: 0.14em;
@@ -2134,7 +2395,12 @@ footer {
   margin: 24px 0 6px;
 }
 
-/* Temporary status message and fixed page-navigation buttons. */
+
+/* =========================================================
+   29. TOAST NOTIFICATIONS AND FLOATING BUTTONS
+========================================================= */
+
+/* Temporary notification displayed near the bottom of the screen. */
 .toast {
   position: fixed;
   left: 50%;
@@ -2155,11 +2421,13 @@ footer {
   text-align: center;
 }
 
+/* Shows the notification and moves it into position. */
 .toast.show {
   opacity: 1;
   transform: translate(-50%, 0);
 }
 
+/* Floating WhatsApp contact button. */
 .fab {
   position: fixed;
   right: 20px;
@@ -2177,14 +2445,17 @@ footer {
   transition: transform 0.2s;
 }
 
+/* Slightly enlarges the floating button on hover. */
 .fab:hover {
   transform: scale(1.08);
 }
 
+/* Hides the floating button when the hidden attribute is present. */
 .fab[hidden] {
   display: none;
 }
 
+/* Back-to-top button. */
 .totop {
   position: fixed;
   right: 24px;
@@ -2202,15 +2473,18 @@ footer {
   transition: 0.3s;
 }
 
+/* Makes the back-to-top button visible and clickable. */
 .totop.show {
   opacity: 1;
   pointer-events: auto;
 }
 
+/* Moves the back-to-top button up when the WhatsApp button exists. */
 .has-fab .totop {
   bottom: 84px;
 }
 
+/* Reusable upward entrance animation. */
 @keyframes rise {
   from {
     opacity: 0;
@@ -2223,7 +2497,12 @@ footer {
   }
 }
 
-/* Entrance effects and decorative details in the homepage hero. */
+
+/* =========================================================
+   30. HERO ENTRANCE ANIMATIONS AND DECORATIVE DOTS
+========================================================= */
+
+/* Animates the main hero elements when the page loads. */
 .hero .eyebrow,
 .hero h1,
 .hero-copy,
@@ -2232,6 +2511,7 @@ footer {
   animation: rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Staggers the entrance of individual hero elements. */
 .hero .eyebrow {
   animation-delay: 0.05s;
 }
@@ -2252,12 +2532,14 @@ footer {
   animation-delay: 0.55s;
 }
 
+/* Variables intended for movement effects on the older hero artwork. */
 .hero-art {
   --px: 0px;
   --py: 0px;
   --sy: 0px;
 }
 
+/* Decorative dot container. */
 .dots {
   position: absolute;
   inset: 0;
@@ -2266,6 +2548,7 @@ footer {
   z-index: 0;
 }
 
+/* Individual animated dots. */
 .dots i {
   position: absolute;
   width: 4px;
@@ -2276,6 +2559,7 @@ footer {
   animation: drift 9s linear infinite;
 }
 
+/* Moves dots upwards while fading them in and out. */
 @keyframes drift {
   0% {
     transform: translateY(0);
@@ -2292,6 +2576,12 @@ footer {
   }
 }
 
+
+/* =========================================================
+   31. MARQUEE
+   Continuously scrolling horizontal text strip.
+========================================================= */
+
 .marquee {
   background: var(--navy);
   overflow: hidden;
@@ -2299,16 +2589,19 @@ footer {
   border-bottom: 1px solid rgba(122, 142, 255, 0.18);
 }
 
+/* Wide track that moves horizontally. */
 .marquee-track {
   display: flex;
   width: max-content;
   animation: scrollx 38s linear infinite;
 }
 
+/* Pauses the scrolling animation while the visitor hovers over it. */
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
 
+/* Individual words in the scrolling strip. */
 .marquee span {
   font: 700 11px Manrope;
   letter-spacing: 0.22em;
@@ -2317,24 +2610,33 @@ footer {
   white-space: nowrap;
 }
 
+/* Small separator between marquee items. */
 .marquee span:after {
   content: "\00B7";
   margin-left: 30px;
   color: rgba(122, 142, 255, 0.55);
 }
 
+/* Moves the marquee track to the left. */
 @keyframes scrollx {
   to {
     transform: translateX(-50%);
   }
 }
 
-/* Shine effect for gold buttons. */
+
+/* =========================================================
+   32. BUTTON SHINE EFFECT
+   A light reflection moves across accent buttons on hover.
+========================================================= */
+
+/* Makes the button a positioning container for the shine. */
 .btn-gold {
   position: relative;
   overflow: hidden;
 }
 
+/* Creates the moving diagonal highlight. */
 .btn-gold:after {
   content: "";
   position: absolute;
@@ -2352,11 +2654,18 @@ footer {
   transition: left 0.6s;
 }
 
+/* Moves the highlight across the button. */
 .btn-gold:hover:after {
   left: 130%;
 }
 
-/* Pointer-following highlight on service cards. */
+
+/* =========================================================
+   33. SERVICE CARD POINTER HIGHLIGHT
+   Creates a glow that follows the pointer.
+========================================================= */
+
+/* Pseudo-element used as the moving radial highlight. */
 .service:before {
   content: "";
   position: absolute;
@@ -2371,26 +2680,35 @@ footer {
   pointer-events: none;
 }
 
+/* Reveals the glow when hovering over the service card. */
 .service:hover:before {
   opacity: 1;
 }
 
+/* Decorative line animation associated with section labels. */
 .section-head .kicker:before,
 .intro .kicker:before {
   transform-origin: left;
   transition: transform 0.8s 0.2s;
 }
 
+/* Hides the decorative line before the section becomes visible. */
 .section-head.reveal:not(.visible) .kicker:before,
 .intro.reveal:not(.visible) .kicker:before {
   transform: scaleX(0);
 }
 
-/* Shared visibility behavior and WhatsApp icon sizing. */
+
+/* =========================================================
+   34. SHARED VISIBILITY AND WHATSAPP ICONS
+========================================================= */
+
+/* Ensures all elements with the hidden attribute are hidden. */
 [hidden] {
   display: none !important;
 }
 
+/* General WhatsApp SVG icon dimensions. */
 .wa-i {
   width: 18px;
   height: 18px;
@@ -2398,11 +2716,13 @@ footer {
   flex-shrink: 0;
 }
 
+/* Larger WhatsApp icon inside the floating button. */
 .fab .wa-i {
   width: 30px;
   height: 30px;
 }
 
+/* Pulsing circle behind the floating WhatsApp button. */
 .fab:before {
   content: "";
   position: absolute;
@@ -2413,6 +2733,7 @@ footer {
   z-index: -1;
 }
 
+/* Pulse animation: expands and fades away. */
 @keyframes pulse {
   0% {
     transform: scale(1);
@@ -2425,7 +2746,12 @@ footer {
   }
 }
 
-/* WhatsApp prompt bubble shown beside the floating contact button. */
+
+/* =========================================================
+   35. WHATSAPP POPUP
+   Small message bubble beside the floating contact button.
+========================================================= */
+
 .wa-pop {
   position: fixed;
   right: 84px;
@@ -2440,6 +2766,7 @@ footer {
   animation: fade 0.4s;
 }
 
+/* Popup heading. */
 .wa-pop b {
   font: 700 12px Manrope;
   color: var(--navy);
@@ -2447,6 +2774,7 @@ footer {
   margin-bottom: 6px;
 }
 
+/* Popup message. */
 .wa-pop p {
   font-size: 12px;
   line-height: 1.6;
@@ -2454,12 +2782,14 @@ footer {
   margin: 0 0 12px;
 }
 
+/* WhatsApp action button inside the popup. */
 .wa-pop .btn {
   padding: 10px 14px;
   background: #25d366;
   color: #ffffff;
 }
 
+/* Close button in the WhatsApp popup. */
 .wa-pop-x {
   position: absolute;
   right: 8px;
@@ -2470,11 +2800,17 @@ footer {
   color: #979797;
 }
 
-/* Project finder quiz and its recommendation summary. */
+
+/* =========================================================
+   36. PROJECT FINDER
+   Quiz-style tool that recommends a suitable project option.
+========================================================= */
+
 .finder {
   background: var(--paper);
 }
 
+/* Main project finder container. */
 .fd-box {
   max-width: 860px;
   margin: 0 auto;
@@ -2485,6 +2821,7 @@ footer {
   min-height: 340px;
 }
 
+/* Small quiz progress or question counter. */
 .fd-count {
   font-size: 10px;
   letter-spacing: 0.16em;
@@ -2494,10 +2831,12 @@ footer {
   margin-bottom: 8px;
 }
 
+/* Animated result container. */
 .fd-result {
   animation: fade 0.45s;
 }
 
+/* Main recommended result heading. */
 .fd-result h3 {
   font-size: 46px;
   letter-spacing: -0.045em;
@@ -2505,6 +2844,7 @@ footer {
   color: var(--navy);
 }
 
+/* Explanation of the recommendation. */
 .fd-why {
   font-size: 13px;
   line-height: 1.85;
@@ -2513,10 +2853,12 @@ footer {
   max-width: 560px;
 }
 
+/* Container for the recommendation criteria. */
 .fd-based {
   margin-top: 22px;
 }
 
+/* Small label above the criteria chips. */
 .fd-based small {
   font-size: 9px;
   letter-spacing: 0.16em;
@@ -2525,6 +2867,7 @@ footer {
   font-weight: 700;
 }
 
+/* Row of recommendation criteria chips. */
 .fd-chips {
   display: flex;
   gap: 8px;
@@ -2532,6 +2875,7 @@ footer {
   margin-top: 10px;
 }
 
+/* Individual criteria chip. */
 .fd-chips span {
   font-size: 10px;
   font-weight: 700;
@@ -2541,32 +2885,50 @@ footer {
   border-radius: 20px;
 }
 
-/* Small-screen spacing and positioning for the finder and WhatsApp prompt. */
+
+/* =========================================================
+   37. PROJECT FINDER AND WHATSAPP MOBILE ADJUSTMENTS
+========================================================= */
+
 @media (max-width: 680px) {
+
+  /* Reduces the finder container padding. */
   .fd-box {
     padding: 22px;
   }
 
+  /* Reduces the result heading size. */
   .fd-result h3 {
     font-size: 36px;
   }
 
+  /* Repositions the WhatsApp popup on mobile. */
   .wa-pop {
     right: 20px;
     bottom: 150px;
   }
 }
 
-/* Collapse the main navigation into its mobile menu. */
+
+/* =========================================================
+   38. MOBILE NAVIGATION
+   Converts the desktop navigation links into a dropdown menu.
+========================================================= */
+
 @media (max-width: 960px) {
+
+  /* Shortens the navigation bar. */
   .nav {
     height: 68px;
   }
 
+  /* Displays the mobile menu trigger. */
   .menu-btn {
     display: block;
   }
 
+  /* Mobile navigation dropdown.
+     It is hidden until the open class is added. */
   .links {
     display: none;
     position: absolute;
@@ -2581,15 +2943,18 @@ footer {
     gap: 0;
   }
 
+  /* Displays the dropdown menu. */
   .links.open {
     display: flex;
   }
 
+  /* Full-width mobile navigation links. */
   .links a {
     padding: 13px 0;
     border-bottom: 1px solid var(--line);
   }
 
+  /* Mobile navigation CTA. */
   .links .nav-cta {
     text-align: center;
     margin-top: 12px;
@@ -2597,66 +2962,91 @@ footer {
     padding: 13px;
   }
 
+  /* Pushes the language selector to the right. */
   .lang {
     margin-left: auto;
   }
 }
 
-/* Tablet layout adjustments for grids and project cards. */
+
+/* =========================================================
+   39. TABLET LAYOUT
+   Adjusts grids and columns for medium-sized screens.
+========================================================= */
+
 @media (max-width: 900px) {
+
   .hero-grid {
     gap: 15px;
   }
 
+  /* Two service cards per row. */
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Reduces spacing in process and contact layouts. */
   .process-grid,
   .contact-grid {
     gap: 40px;
   }
 
+  /* Two pricing cards per row. */
   .price-grid {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* Removes the raised featured-card effect. */
   .price-card.featured {
     transform: none;
   }
 
+  /* Last pricing card occupies the full row. */
   .price-card:last-child {
     grid-column: 1/-1;
   }
 
+  /* Two-column portfolio layout. */
   .work-grid {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* Shorter project previews. */
   .project-art {
     height: 225px;
   }
 
+  /* Places the estimate beneath the calculator form. */
   .wizard {
     grid-template-columns: 1fr;
   }
 
+  /* Removes sticky positioning on tablets. */
   .estimate {
     position: static;
   }
 
+  /* Stacks industry panel content vertically. */
   .ind-panel {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 }
 
-/* Phone layout adjustments across homepage sections. */
+
+/* =========================================================
+   40. MOBILE LAYOUT
+   Adjusts the overall website for phone screens.
+========================================================= */
+
 @media (max-width: 680px) {
+
+  /* Narrower content container. */
   .wrap {
     width: min(100% - 34px, 540px);
   }
 
+  /* Hero spacing on mobile. */
   .hero {
     padding: 70px 0 48px;
   }
@@ -2665,6 +3055,7 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  /* Larger mobile hero heading. */
   .hero h1 {
     font-size: clamp(44px, 12vw, 60px);
   }
@@ -2673,12 +3064,14 @@ footer {
     font-size: 14px;
   }
 
+  /* Older hero artwork sizing. */
   .hero-art {
     min-height: 300px;
     transform: scale(0.88);
     margin: -4px 0 -20px;
   }
 
+  /* Centres the trust indicators. */
   .trust-inner {
     justify-content: center;
   }
@@ -2692,14 +3085,17 @@ footer {
     font-size: 9px;
   }
 
+  /* Hides the final two trust items on mobile. */
   .trust-item:nth-last-child(-n + 2) {
     display: none;
   }
 
+  /* Reduces vertical section spacing. */
   section {
     padding: 70px 0;
   }
 
+  /* Stacks section headings and descriptions. */
   .section-head {
     align-items: flex-start;
     flex-direction: column;
@@ -2711,6 +3107,7 @@ footer {
     font-size: 36px;
   }
 
+  /* One service card per row. */
   .service-grid {
     grid-template-columns: 1fr;
   }
@@ -2719,6 +3116,7 @@ footer {
     min-height: 0;
   }
 
+  /* One project per row. */
   .work-grid {
     grid-template-columns: 1fr;
   }
@@ -2727,6 +3125,7 @@ footer {
     height: 245px;
   }
 
+  /* Stack the main two-column sections. */
   .process-grid,
   .about-grid,
   .contact-grid {
@@ -2734,6 +3133,7 @@ footer {
     gap: 30px;
   }
 
+  /* One pricing card per row. */
   .price-grid {
     grid-template-columns: 1fr;
   }
@@ -2742,11 +3142,13 @@ footer {
     grid-column: auto;
   }
 
+  /* Stacks CTA text and button vertically. */
   .cta-inner {
     align-items: flex-start;
     flex-direction: column;
   }
 
+  /* Single-column contact form. */
   .contact-form {
     grid-template-columns: 1fr;
   }
@@ -2756,6 +3158,7 @@ footer {
     grid-column: auto;
   }
 
+  /* Stacks footer content. */
   .footer-top {
     flex-direction: column;
   }
@@ -2770,6 +3173,7 @@ footer {
     gap: 10px;
   }
 
+  /* Single-column calculator choices. */
   .choice-grid {
     grid-template-columns: 1fr;
   }
@@ -2778,21 +3182,31 @@ footer {
     padding: 22px;
   }
 
+  /* Reduces industry panel padding. */
   .ind-panel {
     padding: 24px;
   }
 
+  /* Reduces modal padding. */
   .modal-box {
     padding: 26px;
   }
 }
 
-/* Respect visitors' reduced-motion preferences. */
+
+/* =========================================================
+   41. GLOBAL REDUCED-MOTION ACCESSIBILITY
+   Respects the visitor's operating-system motion preference.
+========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
+  /* Disables smooth scrolling. */
   html {
     scroll-behavior: auto;
   }
 
+  /* Disables animations and transitions throughout the page. */
   *,
   *:before,
   *:after {
@@ -2800,32 +3214,51 @@ footer {
     transition: none !important;
   }
 
+  /* Makes scroll-reveal content visible without animation. */
   .reveal {
     opacity: 1;
     transform: none;
   }
 }
 
-/* Keep the About card's deliberate flip animation available. */
+
+/* =========================================================
+   42. ABOUT CARD MOTION EXCEPTION
+   Keeps the card flip transition even with reduced motion.
+========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .about-flip-inner {
     transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
   }
 }
 
-/* Preserve the desktop marquee while slowing it for reduced-motion users. */
+
+/* =========================================================
+   43. DESKTOP MARQUEE MOTION
+   Changes marquee speed for desktop visitors requesting reduced motion.
+========================================================= */
+
 @media (min-width: 961px) and (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: scrollx 48s linear infinite !important;
   }
 }
 
-/* Keep the homepage hero image fully visible, including its workflow graphic. */
+
+/* =========================================================
+   44. OLDER HERO IMAGE ELEMENTS
+   Styles retained for the previous hero artwork.
+========================================================= */
+
+/* Container for the older hero image. */
 .hero-art-image {
   min-height: 400px;
   border-radius: 22px;
   overflow: hidden;
 }
+
+/* Image fills its parent without cropping. */
 .hero-image {
   position: absolute;
   inset: 0;
@@ -2836,16 +3269,25 @@ footer {
   z-index: 2;
 }
 
-/* Portfolio images and project links. */
+
+/* =========================================================
+   45. PORTFOLIO IMAGES AND PROJECT LINKS
+========================================================= */
+
+/* Background for project previews containing real images. */
 .project-art.has-project-image {
   background: #e4e4e4;
 }
+
+/* Real portfolio image fills the preview area. */
 .project-image {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
 }
+
+/* Image displayed inside a project modal. */
 .project-modal-image {
   display: block;
   width: 100%;
@@ -2854,14 +3296,19 @@ footer {
   border-radius: 12px;
   margin: 0 0 22px;
 }
+
+/* Visit-project button. */
 .btn-visit {
   border: 1px solid var(--navy);
   color: var(--navy);
 }
+
 .btn-visit:hover {
   background: var(--navy);
   color: #ffffff;
 }
+
+/* Heading above the estimate's selected features. */
 .est-list-heading {
   margin: 20px 0 8px;
   color: var(--navy);
@@ -2871,15 +3318,17 @@ footer {
 }
 
 
+/* =========================================================
+   46. DIGITAL OFFER POPUP
+   Full-screen overlay containing the promotional popup.
+========================================================= */
 
-
-
-/* MAREVA - TWO-HALF OFFER POPUP*/
-
+/* Ensures the overlay is hidden when the hidden attribute is applied. */
 .digital-overlay[hidden] {
   display: none !important;
 }
 
+/* Covers the entire screen with a dark blurred background. */
 .digital-overlay {
   position: fixed;
   inset: 0;
@@ -2892,8 +3341,12 @@ footer {
   backdrop-filter: blur(9px);
 }
 
-/* POPUP CONTAINER */
 
+/* =========================================================
+   47. OFFER POPUP CONTAINER
+========================================================= */
+
+/* Main popup window. */
 .digital-popup {
   position: relative;
   width: min(100%, 760px);
@@ -2905,6 +3358,8 @@ footer {
   animation: popupIn 0.45s ease both;
 }
 
+/* Main popup content.
+   CSS Grid areas define the order and position of each element. */
 .digital-content {
   position: relative;
   z-index: 2;
@@ -2926,8 +3381,9 @@ footer {
 }
 
 
-
-/* CLOSE BUTTON */
+/* =========================================================
+   48. POPUP CLOSE BUTTON
+========================================================= */
 
 .digital-close {
   position: absolute;
@@ -2942,12 +3398,18 @@ footer {
   transition: color 0.2s ease;
 }
 
+/* Changes close-button colour on hover. */
 .digital-close:hover {
   color: #2f4bff;
 }
 
-/* LEFT HALF - COUNTDOWN */
 
+/* =========================================================
+   49. COUNTDOWN TIMER
+   Left-hand side of the desktop popup.
+========================================================= */
+
+/* Small label above the countdown. */
 .promo-countdown-label {
   grid-area: timer;
   align-self: start;
@@ -2958,6 +3420,7 @@ footer {
   letter-spacing: 3px;
 }
 
+/* Horizontal countdown layout. */
 .promo-countdown {
   grid-area: timer;
   align-self: center;
@@ -2971,6 +3434,7 @@ footer {
   margin: 25px 0 0;
 }
 
+/* Individual countdown unit: days, hours, minutes, etc. */
 .promo-countdown-unit {
   display: flex;
   flex-direction: column;
@@ -2982,12 +3446,16 @@ footer {
   background: transparent;
 }
 
+/* Countdown number. */
 .promo-countdown-unit span {
   color: #ffffff;
-  font: 700 25px/1 Manrope, sans-serif;
+  font:
+    700 25px/1 Manrope,
+    sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
+/* Countdown unit label. */
 .promo-countdown-unit small {
   color: #ffffff;
   font-size: 8px;
@@ -2995,7 +3463,11 @@ footer {
   letter-spacing: 0.5px;
 }
 
-/* RIGHT HALF - OFFER BADGE */
+
+/* =========================================================
+   50. OFFER BADGE
+   Small status badge on the right-hand side.
+========================================================= */
 
 .digital-badge {
   grid-area: badge;
@@ -3011,6 +3483,7 @@ footer {
   letter-spacing: 1.3px;
 }
 
+/* Small animated status indicator. */
 .status-dot {
   width: 7px;
   height: 7px;
@@ -3019,8 +3492,12 @@ footer {
   animation: pulse 1.5s infinite;
 }
 
-/* INTRO */
 
+/* =========================================================
+   51. POPUP TEXT
+========================================================= */
+
+/* Introductory text above the main offer heading. */
 .digital-intro {
   grid-area: intro;
   margin: 12px 0 5px;
@@ -3029,22 +3506,28 @@ footer {
   letter-spacing: 2px;
 }
 
-/* MAIN HEADING */
-
+/* Main promotional heading. */
 .digital-content h2 {
   grid-area: title;
   margin: 0;
   color: #ffffff;
-  font: 800 34px Manrope, sans-serif;
+  font:
+    800 34px Manrope,
+    sans-serif;
   letter-spacing: -2px;
   text-align: left;
 }
 
+/* Accent-coloured part of the heading. */
 .digital-content h2 span {
   color: #2f4bff;
 }
 
-/* LARGE DISCOUNT */
+
+/* =========================================================
+   52. DISCOUNT DISPLAY
+   Large percentage and supporting discount text.
+========================================================= */
 
 .discount-box {
   grid-area: discount;
@@ -3060,12 +3543,16 @@ footer {
   background: #2f4bff;
 }
 
+/* Large discount number. */
 .discount-number {
   color: #ffffff;
-  font: 800 100px/0.95 Manrope, sans-serif;
+  font:
+    800 100px/0.95 Manrope,
+    sans-serif;
   letter-spacing: -8px;
 }
 
+/* Supporting text beside the discount number. */
 .discount-side {
   display: flex;
   flex-direction: column;
@@ -3085,16 +3572,23 @@ footer {
   letter-spacing: 2px;
 }
 
-/* OFFER DESCRIPTION */
 
+/* =========================================================
+   53. OFFER DESCRIPTION AND BUTTON
+========================================================= */
+
+/* Heading describing the promotion. */
 .digital-content h3 {
   grid-area: heading;
   margin: 10px 0 5px;
   color: #ffffff;
-  font: 700 11px Manrope, sans-serif;
+  font:
+    700 11px Manrope,
+    sans-serif;
   letter-spacing: 1.4px;
 }
 
+/* Supporting offer description. */
 .digital-description {
   grid-area: description;
   max-width: 300px;
@@ -3104,8 +3598,7 @@ footer {
   line-height: 1.7;
 }
 
-/* BUTTON */
-
+/* Main popup call-to-action button. */
 .digital-button {
   grid-area: button;
   display: inline-block;
@@ -3118,17 +3611,21 @@ footer {
   font-weight: 800;
   letter-spacing: 1px;
   text-decoration: none;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
+/* Inverts the button on hover. */
 .digital-button:hover {
   background: #ffffff;
   color: #000000;
 }
 
 
-
-/* ANIMATIONS */
+/* =========================================================
+   54. POPUP ENTRANCE ANIMATION
+========================================================= */
 
 @keyframes popupIn {
   from {
@@ -3142,19 +3639,27 @@ footer {
   }
 }
 
+/* Second pulse definition retained from the original stylesheet. */
 @keyframes pulse {
   50% {
     opacity: 0.35;
   }
 }
 
-/* MOBILE */
+
+/* =========================================================
+   55. POPUP MOBILE LAYOUT
+   Changes the two-column popup into a vertical layout.
+========================================================= */
 
 @media (max-width: 650px) {
+
+  /* Limits popup width on phones. */
   .digital-popup {
     width: min(100%, 440px);
   }
 
+  /* Changes the content from CSS Grid to a vertical flex layout. */
   .digital-content {
     display: flex;
     flex-direction: column;
@@ -3164,6 +3669,7 @@ footer {
     gap: 10px;
   }
 
+  /* Centres the badge, discount, and button. */
   .digital-badge,
   .discount-box,
   .digital-button {
@@ -3174,6 +3680,7 @@ footer {
     margin: 12px 0 5px;
   }
 
+  /* Centres and resizes the main heading. */
   .digital-content h2 {
     font-size: 34px;
     text-align: center;
@@ -3183,6 +3690,7 @@ footer {
     margin: 10px auto;
   }
 
+  /* Reduces discount number size. */
   .discount-number {
     font-size: 85px;
   }
@@ -3195,6 +3703,7 @@ footer {
     margin-top: 8px;
   }
 
+  /* Centres the offer description. */
   .digital-description {
     max-width: 290px;
     margin: 0 auto 10px;
@@ -3204,6 +3713,7 @@ footer {
     margin: 5px 0 0;
   }
 
+  /* Centres and reduces the countdown spacing. */
   .promo-countdown {
     justify-content: center;
     max-width: 270px;
@@ -3215,15 +3725,21 @@ footer {
     font-size: 20px;
   }
 
+  /* Footer content spans the popup width. */
   .digital-footer {
     width: 100%;
     text-align: center;
   }
 }
 
-/* REDUCED MOTION */
+
+/* =========================================================
+   56. POPUP ACCESSIBILITY
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
+  /* Disables popup and status-dot animations. */
   .digital-popup,
   .status-dot {
     animation: none !important;
@@ -3235,13 +3751,17 @@ footer {
 }
 
 
+/* =========================================================
+   57. SERVICE DETAIL PAGES
+   Layout for individual service pages.
+========================================================= */
 
-
-/* Service-detail page layout, service copy, and image panels. */
+/* Main service page spacing. */
 .service-detail {
   padding: 44px 0 96px;
 }
 
+/* Back-navigation link. */
 .service-back {
   display: inline-block;
   margin-bottom: 30px;
@@ -3253,6 +3773,7 @@ footer {
   color: var(--navy);
 }
 
+/* Two-column service layout: text and image. */
 .service-detail-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -3260,6 +3781,7 @@ footer {
   gap: clamp(36px, 6vw, 82px);
 }
 
+/* Main service page heading. */
 .service-detail-copy h1 {
   max-width: 720px;
   margin: 14px 0 18px;
@@ -3270,6 +3792,7 @@ footer {
   letter-spacing: -0.045em;
 }
 
+/* Main service introduction. */
 .service-detail-lead {
   max-width: 640px;
   color: var(--muted);
@@ -3277,6 +3800,7 @@ footer {
   line-height: 1.8;
 }
 
+/* Service page subheadings. */
 .service-detail-copy h2,
 .service-detail-extra-copy h2 {
   margin: 30px 0 16px;
@@ -3286,6 +3810,7 @@ footer {
     sans-serif;
 }
 
+/* Feature list on the service detail page. */
 .service-detail-list {
   display: grid;
   gap: 12px;
@@ -3294,6 +3819,7 @@ footer {
   list-style: none;
 }
 
+/* Individual service feature. */
 .service-detail-list li {
   position: relative;
   padding-left: 28px;
@@ -3301,6 +3827,7 @@ footer {
   line-height: 1.6;
 }
 
+/* Adds a checkmark before each service feature. */
 .service-detail-list li::before {
   position: absolute;
   left: 0;
@@ -3309,11 +3836,13 @@ footer {
   font-weight: 800;
 }
 
+/* Aligns service page buttons to the left. */
 .service-detail-copy .actions {
   justify-content: flex-start;
   margin-top: 30px;
 }
 
+/* Main service image container. */
 .service-detail-visual {
   position: relative;
   min-height: 500px;
@@ -3323,6 +3852,7 @@ footer {
   box-shadow: var(--shadow);
 }
 
+/* Gradient at the bottom of the image for text readability. */
 .service-detail-visual::after {
   position: absolute;
   inset: 45% 0 0;
@@ -3331,6 +3861,7 @@ footer {
   pointer-events: none;
 }
 
+/* Makes service images fill their containers. */
 .service-detail-visual img,
 .service-detail-extra > img {
   display: block;
@@ -3339,6 +3870,7 @@ footer {
   object-fit: cover;
 }
 
+/* Text overlay at the bottom of the main service image. */
 .service-visual-note {
   position: absolute;
   z-index: 1;
@@ -3351,6 +3883,7 @@ footer {
     sans-serif;
 }
 
+/* Secondary image and text section. */
 .service-detail-extra {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -3359,6 +3892,7 @@ footer {
   margin-top: 96px;
 }
 
+/* Secondary service image dimensions. */
 .service-detail-extra > img {
   min-height: 360px;
   max-height: 480px;
@@ -3366,6 +3900,7 @@ footer {
   background: var(--pale);
 }
 
+/* Small label above the secondary heading. */
 .service-detail-extra-copy .kicker {
   color: var(--gold);
   font-size: 10px;
@@ -3378,10 +3913,16 @@ footer {
   margin-top: 12px;
 }
 
+/* Secondary service description. */
 .service-detail-extra-copy p {
   color: var(--muted);
   line-height: 1.8;
 }
+
+
+/* =========================================================
+   58. INSTAGRAM FLOATING BUTTON
+========================================================= */
 
 .instagram-fab {
   position: fixed;
@@ -3398,10 +3939,12 @@ footer {
   transition: transform 0.2s;
 }
 
+/* Enlarges the Instagram button on hover. */
 .instagram-fab:hover {
   transform: scale(1.08);
 }
 
+/* Instagram SVG icon. */
 .instagram-fab svg {
   width: 22px;
   height: 22px;
@@ -3410,12 +3953,18 @@ footer {
   stroke-width: 1.8;
 }
 
+/* Small filled dot inside the Instagram icon. */
 .instagram-fab .instagram-dot {
   fill: #ffffff;
   stroke: none;
 }
 
-/* Stack service-detail content at tablet and phone widths. */
+
+/* =========================================================
+   59. SERVICE DETAIL RESPONSIVENESS
+========================================================= */
+
+/* Tablet: stacks the service text and image. */
 @media (max-width: 900px) {
   .service-detail-grid,
   .service-detail-extra {
@@ -3431,6 +3980,7 @@ footer {
   }
 }
 
+/* Mobile: reduces spacing and image heights. */
 @media (max-width: 680px) {
   .service-detail {
     padding: 30px 0 64px;
@@ -3458,7 +4008,13 @@ footer {
   }
 }
 
-/* Long-form marketing pages for work concepts, plans, and the studio. */
+
+/* =========================================================
+   60. MARKETING PAGES
+   Shared layouts for plans, work concepts, and studio pages.
+========================================================= */
+
+/* Dark hero banner used on marketing pages. */
 .marketing-hero {
   position: relative;
   overflow: hidden;
@@ -3467,6 +4023,7 @@ footer {
   background: linear-gradient(115deg, #111111 0%, #191919 65%, #1e1e1e 100%);
 }
 
+/* Decorative circular outline in the marketing hero. */
 .marketing-hero::before {
   position: absolute;
   top: -340px;
@@ -3481,11 +4038,13 @@ footer {
   content: "";
 }
 
+/* Keeps marketing hero text above decorative elements. */
 .marketing-hero-inner {
   position: relative;
   z-index: 1;
 }
 
+/* Marketing page main heading. */
 .marketing-hero h1 {
   max-width: 850px;
   margin: 22px 0 18px;
@@ -3493,6 +4052,7 @@ footer {
   font-size: clamp(42px, 6vw, 72px);
 }
 
+/* Marketing page introduction. */
 .marketing-hero p {
   max-width: 700px;
   color: #d2d2d2;
@@ -3500,6 +4060,7 @@ footer {
   line-height: 1.85;
 }
 
+/* Additional decorative circular outline. */
 .marketing-hero-orbit {
   position: absolute;
   top: 8%;
@@ -3512,14 +4073,17 @@ footer {
   pointer-events: none;
 }
 
+/* Standard marketing page section spacing. */
 .marketing-section {
   padding: 82px 0;
 }
 
+/* White-background variation of a marketing section. */
 .marketing-section-tint {
   background: #ffffff;
 }
 
+/* Shared marketing plan card styling. */
 .marketing-plan-card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -3527,14 +4091,23 @@ footer {
   box-shadow: 0 12px 35px rgba(19, 19, 19, 0.06);
 }
 
+
+/* =========================================================
+   61. ABOUT PROSE
+   Long-form text blocks on the About page.
+========================================================= */
+
+/* Limits the width of the main About text. */
 .about-prose {
   max-width: 900px;
 }
 
+/* Adds spacing between consecutive text blocks. */
 .about-prose-block + .about-prose-block {
   margin-top: 56px;
 }
 
+/* About text block heading. */
 .about-prose-block h2 {
   margin: 14px 0;
   color: var(--navy);
@@ -3543,6 +4116,7 @@ footer {
     sans-serif;
 }
 
+/* About text block paragraph. */
 .about-prose-block p {
   max-width: 820px;
   color: var(--muted);
@@ -3550,15 +4124,23 @@ footer {
   line-height: 1.9;
 }
 
+/* Removes bottom margin from the final paragraph. */
 .about-prose-block p:last-child {
   margin-bottom: 0;
 }
 
+
+/* =========================================================
+   62. DETAILED PRICING PAGE
+========================================================= */
+
+/* Main headings in the detailed pricing page. */
 .pricing-detail-copy .section-head h2,
 .pricing-scope h2 {
   color: var(--navy);
 }
 
+/* Three-column layout for pricing plan descriptions. */
 .pricing-detail-plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3566,11 +4148,13 @@ footer {
   margin-top: 30px;
 }
 
+/* Vertical divider between pricing plan descriptions. */
 .pricing-detail-plans article + article {
   border-left: 1px solid var(--line);
   padding-left: 28px;
 }
 
+/* Pricing plan headings and process headings. */
 .pricing-detail-plans h3,
 .pricing-process h3 {
   margin: 0 0 12px;
@@ -3580,6 +4164,7 @@ footer {
     sans-serif;
 }
 
+/* Supporting text in pricing detail sections. */
 .pricing-detail-plans p,
 .pricing-scope p,
 .pricing-process p {
@@ -3588,6 +4173,7 @@ footer {
   line-height: 1.85;
 }
 
+/* Scope section: heading on the left, explanation on the right. */
 .pricing-scope {
   display: grid;
   align-items: start;
@@ -3598,6 +4184,7 @@ footer {
   border-top: 1px solid var(--line);
 }
 
+/* Scope heading. */
 .pricing-scope h2 {
   margin: 14px 0;
   font:
@@ -3609,20 +4196,29 @@ footer {
   margin-top: 4px;
 }
 
+/* Process explanation below the pricing scope. */
 .pricing-process {
   max-width: 900px;
   margin-top: 42px;
 }
 
+/* Individual process descriptions. */
 .pricing-process p {
   margin: 0;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 
+/* Highlights important text in the pricing process. */
 .pricing-process strong {
   color: var(--navy);
 }
+
+
+/* =========================================================
+   63. MARKETING CTA
+   Call-to-action strip used on marketing pages.
+========================================================= */
 
 .marketing-cta {
   padding: 48px 0;
@@ -3630,6 +4226,7 @@ footer {
   background: var(--navy);
 }
 
+/* Places marketing CTA content on opposite sides. */
 .marketing-cta > .wrap {
   display: flex;
   align-items: center;
@@ -3637,6 +4234,7 @@ footer {
   gap: 30px;
 }
 
+/* Marketing CTA heading. */
 .marketing-cta h2 {
   margin: 0 0 8px;
   font:
@@ -3644,6 +4242,7 @@ footer {
     sans-serif;
 }
 
+/* Marketing CTA description. */
 .marketing-cta p {
   max-width: 640px;
   margin: 0;
@@ -3651,6 +4250,13 @@ footer {
   line-height: 1.7;
 }
 
+
+/* =========================================================
+   64. WORK DETAIL PAGE
+   Detailed project presentation and feature list.
+========================================================= */
+
+/* Main project detail layout. */
 .work-detail-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
@@ -3658,6 +4264,7 @@ footer {
   gap: clamp(32px, 6vw, 78px);
 }
 
+/* Project image container. */
 .work-detail-visual {
   position: relative;
   min-height: 390px;
@@ -3667,6 +4274,7 @@ footer {
   box-shadow: var(--shadow);
 }
 
+/* Actual project image. */
 .work-detail-visual > img {
   display: block;
   width: 100%;
@@ -3675,6 +4283,7 @@ footer {
   object-fit: cover;
 }
 
+/* Placeholder displayed when no project image is available. */
 .work-detail-placeholder {
   display: flex;
   min-height: 390px;
@@ -3686,6 +4295,7 @@ footer {
   background: linear-gradient(140deg, var(--navy), var(--blue2));
 }
 
+/* Small text above and below the placeholder heading. */
 .work-detail-placeholder span,
 .work-detail-placeholder small {
   color: var(--gold2);
@@ -3694,6 +4304,7 @@ footer {
   text-transform: uppercase;
 }
 
+/* Main placeholder heading. */
 .work-detail-placeholder strong {
   max-width: 420px;
   font:
@@ -3701,6 +4312,7 @@ footer {
     sans-serif;
 }
 
+/* Main project detail heading. */
 .work-detail-copy h2 {
   margin: 14px 0;
   color: var(--navy);
@@ -3709,6 +4321,7 @@ footer {
     sans-serif;
 }
 
+/* Project description and supporting narrative. */
 .work-detail-copy > p,
 .work-detail-narrative p {
   color: var(--muted);
@@ -3716,6 +4329,7 @@ footer {
   line-height: 1.85;
 }
 
+/* Project narrative content blocks. */
 .work-detail-narrative {
   display: grid;
   gap: 20px;
@@ -3724,6 +4338,7 @@ footer {
   border-top: 1px solid var(--line);
 }
 
+/* Narrative subheading. */
 .work-detail-narrative h3 {
   margin: 0 0 8px;
   color: var(--navy);
@@ -3734,6 +4349,7 @@ footer {
   margin: 0;
 }
 
+/* Disclaimer box for concept projects or sample work. */
 .concept-disclaimer {
   padding: 16px 18px;
   border-left: 3px solid var(--gold);
@@ -3744,6 +4360,7 @@ footer {
   line-height: 1.7;
 }
 
+/* Three-column feature list. */
 .marketing-feature-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3753,6 +4370,7 @@ footer {
   list-style: none;
 }
 
+/* Subtitle above the feature list. */
 .work-detail-subtitle {
   margin: 0 0 18px;
   color: var(--navy);
@@ -3761,6 +4379,7 @@ footer {
     sans-serif;
 }
 
+/* Individual feature card. */
 .marketing-feature-list li {
   position: relative;
   min-height: 88px;
@@ -3772,6 +4391,7 @@ footer {
   line-height: 1.55;
 }
 
+/* Checkmark before each feature. */
 .marketing-feature-list li::before {
   position: absolute;
   left: 20px;
@@ -3780,6 +4400,7 @@ footer {
   font-weight: 800;
 }
 
+/* Row of buttons beneath project information. */
 .marketing-bottom-actions {
   display: flex;
   flex-wrap: wrap;
@@ -3787,12 +4408,14 @@ footer {
   margin-top: 30px;
 }
 
+/* Centres the pricing comparison button. */
 .price-comparison-link {
   display: flex;
   justify-content: center;
   margin-top: 30px;
 }
 
+/* Transparent appearance for the comparison link. */
 .price-comparison-link .btn {
   border-color: #dadada;
   color: #ffffff;
@@ -3800,6 +4423,7 @@ footer {
   transition: none;
 }
 
+/* Prevents hover animation or colour changes on this button. */
 .price-comparison-link .btn:hover {
   transform: none;
   border-color: #dadada;
@@ -3807,10 +4431,17 @@ footer {
   background: transparent;
 }
 
+/* Spacing above the additional About link. */
 .about-more-link {
   margin-top: 25px;
 }
 
+
+/* =========================================================
+   65. MARKETING PLAN CARDS
+========================================================= */
+
+/* Three equal-width plan cards. */
 .marketing-plan-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3818,17 +4449,20 @@ footer {
   gap: 20px;
 }
 
+/* Main card layout. */
 .marketing-plan-card {
   display: flex;
   flex-direction: column;
   padding: 30px;
 }
 
+/* Highlights the featured marketing plan. */
 .marketing-plan-card.featured {
   border-color: var(--gold);
   box-shadow: 0 18px 45px rgba(19, 19, 19, 0.13);
 }
 
+/* Main plan heading. */
 .marketing-plan-card h2 {
   margin: 9px 0;
   color: var(--navy);
@@ -3837,6 +4471,7 @@ footer {
     sans-serif;
 }
 
+/* Small uppercase subheadings inside plan cards. */
 .marketing-plan-card h3 {
   margin: 22px 0 10px;
   color: var(--navy);
@@ -3847,6 +4482,7 @@ footer {
   text-transform: uppercase;
 }
 
+/* Plan description. */
 .marketing-plan-description {
   min-height: 68px;
   color: var(--muted);
@@ -3854,6 +4490,7 @@ footer {
   line-height: 1.7;
 }
 
+/* Removes default list formatting and adds spacing. */
 .marketing-plan-card ul {
   display: grid;
   gap: 11px;
@@ -3862,6 +4499,7 @@ footer {
   list-style: none;
 }
 
+/* Individual included feature. */
 .marketing-plan-card li {
   position: relative;
   padding-left: 22px;
@@ -3870,6 +4508,7 @@ footer {
   line-height: 1.6;
 }
 
+/* Checkmark before each included feature. */
 .marketing-plan-card li::before {
   position: absolute;
   left: 0;
@@ -3878,22 +4517,26 @@ footer {
   font-weight: 800;
 }
 
+/* Pushes the plan suitability information towards the bottom. */
 .marketing-plan-fit {
   margin: auto 0 22px;
   padding-top: 20px;
 }
 
+/* Short suitability heading. */
 .marketing-plan-fit b {
   color: #1334ec;
   font-size: 11px;
 }
 
+/* Explanation of who the plan is suitable for. */
 .marketing-plan-fit p {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.7;
 }
 
+/* Full-width plan button. */
 .marketing-plan-card > .btn {
   width: 100%;
   border-color: var(--navy);
@@ -3906,6 +4549,7 @@ footer {
   text-align: center;
 }
 
+/* Keeps the plan button appearance unchanged on hover. */
 .marketing-plan-card > .btn:hover {
   transform: none;
   border-color: var(--navy);
@@ -3914,21 +4558,31 @@ footer {
   box-shadow: none;
 }
 
+/* Note beneath the plan cards. */
 .marketing-plan-note {
   max-width: 900px;
   margin: 30px auto 0;
 }
 
+
+/* =========================================================
+   66. MARKETING PAGE TABLET RESPONSIVENESS
+========================================================= */
+
 @media (max-width: 900px) {
+
+  /* Two plan cards per row. */
   .marketing-plan-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Stacks detailed pricing plans vertically. */
   .pricing-detail-plans {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 
+  /* Replaces vertical separators with horizontal separators. */
   .pricing-detail-plans article + article {
     padding-left: 0;
     padding-top: 20px;
@@ -3936,35 +4590,48 @@ footer {
     border-left: 0;
   }
 
+  /* Stacks pricing scope content. */
   .pricing-scope {
     grid-template-columns: 1fr;
     gap: 8px;
   }
 
+  /* Last plan card takes the full row. */
   .marketing-plan-card:last-child {
     grid-column: 1 / -1;
   }
 
+  /* Stacks project detail image and text. */
   .work-detail-grid {
     grid-template-columns: 1fr;
   }
 
+  /* Adjusts project image heights. */
   .work-detail-visual,
   .work-detail-visual > img,
   .work-detail-placeholder {
     min-height: 340px;
   }
 
+  /* Two feature cards per row. */
   .marketing-feature-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+
+/* =========================================================
+   67. MARKETING PAGE MOBILE RESPONSIVENESS
+========================================================= */
+
 @media (max-width: 680px) {
+
+  /* Reduces marketing section spacing. */
   .marketing-section {
     padding: 62px 0;
   }
 
+  /* Reduces marketing hero spacing. */
   .marketing-hero {
     padding: 64px 0 60px;
   }
@@ -3977,11 +4644,13 @@ footer {
     font-size: 14px;
   }
 
+  /* Moves the decorative circle partly outside the screen. */
   .marketing-hero-orbit {
     top: 2%;
     right: -10%;
   }
 
+  /* Single-column plan and feature layouts. */
   .marketing-plan-grid,
   .marketing-feature-list {
     grid-template-columns: 1fr;
@@ -3991,11 +4660,13 @@ footer {
     grid-column: auto;
   }
 
+  /* Stacks marketing CTA content. */
   .marketing-cta > .wrap {
     align-items: flex-start;
     flex-direction: column;
   }
 
+  /* Reduces project preview heights. */
   .work-detail-visual,
   .work-detail-visual > img,
   .work-detail-placeholder {
@@ -4008,20 +4679,20 @@ footer {
 }
 
 
+/* =========================================================
+   68. FINAL ACCENT BUTTON OVERRIDES
+   These rules appear at the end of the stylesheet, so they
+   override earlier matching declarations.
+========================================================= */
 
-
-
-
-/* Cobalt accent: use white text on accent-colored buttons for readable contrast. */
+/* Ensures white text on the blue accent buttons. */
 .btn-gold,
 #indPanel .ind-panel .btn {
   color: #fff;
 }
 
+/* Final hover appearance for accent buttons. */
 .btn-gold:hover {
   background: #4a62ff;
   color: #fff;
 }
-
-
-
