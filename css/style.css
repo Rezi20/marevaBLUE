@@ -577,20 +577,7 @@ section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at bottom left,
-      rgb(255, 255, 255) 0%,
-      rgba(255, 255, 255, 0.993) 30%,
-      transparent 65%
-    ),
-    linear-gradient(
-      135deg,
-      #131111 0%,
-      #7272723b 55%,
-      #ffffff 100%
-    );
-  color: #222222;
+  background: white;
 }
 
 /* Three-column service card layout on larger screens. */
@@ -988,23 +975,9 @@ section {
   position: relative;
 isolation: isolate;
 overflow: hidden;
-
-background:
-  radial-gradient(
-    ellipse at bottom left,
-    rgba(255, 255, 255, 1) 0%,
-    rgba(255, 255, 255, 0.932) 18%,
-    rgba(255, 255, 255, 0.35) 40%,
-    transparent 70%
-  ),
-  linear-gradient(
-    to bottom,
-    #ffffff 0%,
-    #ffffff 30%,
-    #ffffff 70%,
-    #5a5a5a 100%
-  );
+background-color: #ffffff;
 }
+
 
 /* Portfolio category filter buttons. */
 .filters {
