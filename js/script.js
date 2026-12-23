@@ -121,7 +121,7 @@
     t.textContent = m;
     t.classList.add("show");
     clearTimeout(toastT);
-    toastT = setTimeout(() => t.classList.remove("show"), 3800);
+    toastT = setTimeout(() => t.classList.remove("show"), 5000);
   }
   $("#modalX").addEventListener("click", closeModal);
   $("#modal").addEventListener("click", (e) => {

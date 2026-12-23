@@ -343,7 +343,6 @@ h3 {
 /* Main reusable button class. */
 .actions {
   display: flex;
-  justify-content: center;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
@@ -2375,23 +2374,24 @@ footer {
 
 /* Temporary notification displayed near the bottom of the screen. */
 .toast {
-  position: fixed;
-  left: 50%;
-  bottom: 26px;
-  transform: translate(-50%, 40px);
-  background: var(--navy);
-  color: #ffffff;
-  padding: 13px 20px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 600;
-  box-shadow: var(--shadow);
-  opacity: 0;
-  pointer-events: none;
-  transition: 0.3s;
-  z-index: 90;
-  max-width: 90vw;
-  text-align: center;
+position: fixed;
+left: 50%;
+bottom: 26px;
+transform: translate(-50%, 40px);
+background: var(--navy);
+color: #ffffff;
+padding: 16px 28px;
+border-radius: 30px;
+font-size: 14px;
+font-weight: 600;
+box-shadow: var(--shadow);
+opacity: 0;
+pointer-events: none;
+transition: 0.3s;
+z-index: 90;
+max-width: 90vw;
+text-align: center;
+background: #15803D;
 }
 
 /* Shows the notification and moves it into position. */
@@ -3391,6 +3391,15 @@ footer {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 3px;
+}
+
+@media (max-width: 768px) {
+  .promo-countdown-label {
+    width: 100%;
+    text-align: center;
+    justify-self: stretch;
+    align-self: center;
+  }
 }
 
 /* Horizontal countdown layout. */
