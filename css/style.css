@@ -3311,7 +3311,7 @@ background: #15803D;
   align-items: center;
   padding: 18px;
   background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(9px);
+  backdrop-filter: blur(13px);
 }
 
 
@@ -3322,7 +3322,7 @@ background: #15803D;
 /* Main popup window. */
 .digital-popup {
   position: relative;
-  width: min(100%, 760px);
+  width: min(100%, 650px);
   overflow: hidden;
   border-radius: 18px;
   border: 1px solid rgba(47, 75, 255, 0.55);
