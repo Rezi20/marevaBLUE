@@ -935,119 +935,266 @@
     $("#direct").innerHTML = links.join("");
   }
 
-  /* ============ booking ============ */
-  const B = { day: null, slot: null };
-  function nextDays(n) {
-    const out = [],
-      d = new Date();
-    while (out.length < n) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() % 6) out.push(new Date(d));
-    }
-    return out;
-  }
-  const iso = (d) =>
-    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const loc = () => (lang === "sq" ? "sq-AL" : "en-GB");
-  function renderBooking() {
-    const days = nextDays(CONFIG.bookingDays);
-    $("#dayChips").innerHTML = days
-      .map((d) => {
-        const k = iso(d);
-        return `<button type="button" class="filter ${B.day === k ? "active" : ""}" data-day="${k}">${d.toLocaleDateString(loc(), { weekday: "short" })}<small>${d.toLocaleDateString(loc(), { day: "numeric", month: "short" })}</small></button>`;
-      })
-      .join("");
-    $("#slotChips").innerHTML = CONFIG.slots
-      .map(
-        (s) =>
-          `<button type="button" class="filter ${B.slot === s ? "active" : ""}" data-slot="${s}">${s}</button>`,
-      )
-      .join("");
-  }
-  $("#dayChips").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-day]");
-    if (b) {
-      B.day = b.dataset.day;
-      renderBooking();
-    }
-  });
-  $("#slotChips").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-slot]");
-    if (b) {
-      B.slot = b.dataset.slot;
-      renderBooking();
-    }
-  });
-  function bookMessage(f) {
-    const d = new FormData(f),
-      dt = new Date(B.day + "T12:00:00");
-    return [
-      tx("m_book"),
-      "",
-      `${tx("m_date")}: ${dt.toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })} (${B.day})`,
-      `${tx("m_time")}: ${B.slot} (Europe/Tirane)`,
-      `${tx("m_name")}: ${d.get("name")}`,
-      `${tx("m_email")}: ${d.get("email")}`,
-      `${tx("m_service")}: ${selLabel(d.get("service"))}`,
-    ].join("\n");
-  }
-  function bookValid(f) {
-    if (f.elements.website.value) return false;
-    if (!B.day || !B.slot) {
-      toast(tx("t_pick"));
-      return false;
-    }
-    return f.reportValidity();
-  }
-  $("#bookForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
+ 
+/* ============ booking ============ */
 
-    const f = e.target;
-    if (!bookValid(f)) return;
+const B = {
+  day: null,
+  slot: null,
+  booked: [],
+  loading: false
+};
 
-    const d = new FormData(f);
-    const button = f.querySelector('button[type="submit"]');
-    const originalText = button.textContent;
+function nextDays(n) {
+  const out = [];
+  const d = new Date();
 
-    button.disabled = true;
-    button.textContent = lang === "sq" ? "Duke dërguar..." : "Sending...";
+  while (out.length < n) {
+    d.setDate(d.getDate() + 1);
+
+    // Exclude Saturday and Sunday
+    if (d.getDay() % 6) out.push(new Date(d));
+  }
+
+  return out;
+}
+
+const iso = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+const loc = () => (lang === "sq" ? "sq-AL" : "en-GB");
+
+async function renderBooking() {
+  const days = nextDays(CONFIG.bookingDays);
+
+  $("#dayChips").innerHTML = days
+    .map((d) => {
+      const k = iso(d);
+
+      return `
+        <button
+          type="button"
+          class="filter ${B.day === k ? "active" : ""}"
+          data-day="${k}"
+        >
+          ${d.toLocaleDateString(loc(), { weekday: "short" })}
+          <small>${d.toLocaleDateString(loc(), {
+            day: "numeric",
+            month: "short"
+          })}</small>
+        </button>
+      `;
+    })
+    .join("");
+
+  // Load booked slots for the selected date
+  if (B.day) {
+    const selectedDay = B.day;
+    B.loading = true;
+    B.booked = [];
+
+    renderSlots();
 
     try {
       const firebase = await window.marevaFirebaseReady;
+      const bookedSlots = await firebase.getBookedSlots(selectedDay);
 
-      await firebase.saveBooking({
-        name: d.get("name").trim(),
-        email: d.get("email").trim(),
-        date: B.day,
-        time: B.slot,
-        service: $("#btopic").selectedOptions[0]?.textContent.trim() || "",
-        message: "",
-      });
+      // Ignore an outdated response if another date was selected
+      if (B.day !== selectedDay) return;
 
-      toast(
-        lang === "sq"
-          ? "Rezervimi u dërgua me sukses!"
-          : "Your booking was submitted successfully!",
-      );
-
-      f.reset();
+      B.booked = bookedSlots;
     } catch (error) {
-      console.error("Firebase booking error:", error);
-
+      console.error("Could not load booked slots:", error);
       toast(
         lang === "sq"
-          ? "Rezervimi dështoi. Ju lutemi provoni përsëri."
-          : "Booking failed. Please try again.",
+          ? "Nuk mund të kontrollohen oraret. Provoni përsëri."
+          : "Could not check availability. Please try again."
       );
     } finally {
-      button.disabled = false;
-      button.textContent = originalText;
+      if (B.day === selectedDay) {
+        B.loading = false;
+        renderSlots();
+      }
     }
-  });
-  $("#waBook").addEventListener("click", () => {
-    const f = $("#bookForm");
-    if (bookValid(f)) waOpen(bookMessage(f));
-  });
+  } else {
+    renderSlots();
+  }
+}
+
+function renderSlots() {
+  $("#slotChips").innerHTML = CONFIG.slots
+    .map((s) => {
+      const isBooked = B.booked.includes(s);
+      const isSelected = B.slot === s;
+
+      return `
+        <button
+          type="button"
+          class="filter ${isSelected ? "active" : ""}"
+          data-slot="${s}"
+          ${isBooked || B.loading ? "disabled" : ""}
+          aria-disabled="${isBooked || B.loading}"
+          title="${isBooked ? (lang === "sq" ? "I rezervuar" : "Booked") : ""}"
+        >
+          ${s}${isBooked ? " · " + (lang === "sq" ? "Rezervuar" : "Booked") : ""}
+        </button>
+      `;
+    })
+    .join("");
+}
+
+// Date selection
+$("#dayChips").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-day]");
+
+  if (!b) return;
+
+  B.day = b.dataset.day;
+  B.slot = null;
+  B.booked = [];
+
+  await renderBooking();
+});
+
+// Time selection
+$("#slotChips").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-slot]");
+
+  if (!b || b.disabled || B.loading) return;
+
+  B.slot = b.dataset.slot;
+  renderSlots();
+});
+
+function bookMessage(f) {
+  const d = new FormData(f);
+  const dt = new Date(B.day + "T12:00:00");
+
+  return [
+    tx("m_book"),
+    "",
+    `${tx("m_date")}: ${dt.toLocaleDateString(loc(), {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    })} (${B.day})`,
+    `${tx("m_time")}: ${B.slot} (Europe/Tirane)`,
+    `${tx("m_name")}: ${d.get("name")}`,
+    `${tx("m_email")}: ${d.get("email")}`,
+    `${tx("m_service")}: ${selLabel(d.get("service"))}`
+  ].join("\n");
+}
+
+function bookValid(f) {
+  if (f.elements.website.value) return false;
+
+  if (!B.day || !B.slot) {
+    toast(tx("t_pick"));
+    return false;
+  }
+
+  if (B.booked.includes(B.slot) || B.loading) {
+    toast(
+      lang === "sq"
+        ? "Ky orar nuk është më i disponueshëm."
+        : "This time slot is no longer available."
+    );
+    return false;
+  }
+
+  return f.reportValidity();
+}
+
+// Submit booking
+$("#bookForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const f = e.target;
+
+  if (!bookValid(f)) return;
+
+  const d = new FormData(f);
+  const button = f.querySelector('button[type="submit"]');
+  const originalText = button.textContent;
+
+  button.disabled = true;
+  button.textContent = lang === "sq" ? "Duke dërguar..." : "Sending...";
+
+  try {
+    const firebase = await window.marevaFirebaseReady;
+
+    // Check availability again immediately before saving
+    const latestBooked = await firebase.getBookedSlots(B.day);
+
+    if (latestBooked.includes(B.slot)) {
+      B.booked = latestBooked;
+      B.slot = null;
+
+      await renderBooking();
+
+      toast(
+        lang === "sq"
+          ? "Ky orar sapo u rezervua. Ju lutemi zgjidhni një tjetër."
+          : "This time was just booked. Please select another."
+      );
+
+      return;
+    }
+
+    await firebase.saveBooking({
+      name: d.get("name").trim(),
+      email: d.get("email").trim(),
+      date: B.day,
+      time: B.slot,
+      service: $("#btopic").selectedOptions[0]?.textContent.trim() || "",
+      message: ""
+    });
+
+    toast(
+      lang === "sq"
+        ? "Rezervimi u dërgua me sukses!"
+        : "Your booking was submitted successfully!"
+    );
+
+    f.reset();
+
+    B.slot = null;
+    B.booked = [];
+
+    await renderBooking();
+
+  } catch (error) {
+    console.error("Firebase booking error:", error);
+
+    // Refresh availability in case another customer booked the slot
+    try {
+      const firebase = await window.marevaFirebaseReady;
+      B.booked = await firebase.getBookedSlots(B.day);
+      B.slot = null;
+      renderSlots();
+    } catch (refreshError) {
+      console.error("Availability refresh error:", refreshError);
+    }
+
+    toast(
+      lang === "sq"
+        ? "Rezervimi dështoi. Ju lutemi provoni përsëri."
+        : "Booking failed. Please try again."
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+});
+
+// WhatsApp booking
+
+
+// Initial booking calendar
+renderBooking();
+
 
   /* ============ reveal on scroll ============ */
   const io =
