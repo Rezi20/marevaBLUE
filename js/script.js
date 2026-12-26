@@ -1,5 +1,5 @@
 (() => {
-  ("use strict");
+  "use strict";
   /* ============ SETTINGS — edit these before publishing ============ */
   const CONFIG = {
     email: "hello@mareva.al", // where enquiries go (mailto fallback)

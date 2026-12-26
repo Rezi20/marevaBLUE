@@ -7,7 +7,6 @@
 
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
-
 /* =========================================================
    2. GLOBAL DESIGN VARIABLES
    Centralised values used throughout the website.
@@ -15,21 +14,20 @@
 ========================================================= */
 
 :root {
-  --navy: #111111;       /* Main dark colour */
-  --blue: #1e1e1e;       /* Secondary dark colour */
-  --blue2: #2f4bff;      /* Main blue accent */
-  --gold: #2f4bff;       /* Accent colour used by gold-named classes */
-  --gold2: #0022fd;      /* Darker accent variation */
-  --ink: #111111;        /* Main text colour */
-  --muted: #787878;      /* Secondary text colour */
-  --paper: #faf9f6;      /* Main page background */
-  --white: #ffffff;      /* White */
-  --line: #e6e3dd;       /* Borders and separators */
-  --pale: #f1f1f1;       /* Light background sections */
+  --navy: #111111; /* Main dark colour */
+  --blue: #1e1e1e; /* Secondary dark colour */
+  --blue2: #2f4bff; /* Main blue accent */
+  --gold: #2f4bff; /* Accent colour used by gold-named classes */
+  --gold2: #0022fd; /* Darker accent variation */
+  --ink: #111111; /* Main text colour */
+  --muted: #787878; /* Secondary text colour */
+  --paper: #faf9f6; /* Main page background */
+  --white: #ffffff; /* White */
+  --line: #e6e3dd; /* Borders and separators */
+  --pale: #f1f1f1; /* Light background sections */
   --shadow: 0 22px 60px rgba(19, 19, 19, 0.12);
-  --radius: 22px;        /* Standard rounded corner size */
+  --radius: 22px; /* Standard rounded corner size */
 }
-
 
 /* =========================================================
    3. GLOBAL RESET AND BASE STYLES
@@ -86,7 +84,6 @@ button {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
-
 
 /* =========================================================
    4. HEADER AND NAVIGATION
@@ -194,22 +191,21 @@ button {
   font-size: 25px;
 }
 
-
 /* =========================================================
    5. HOMEPAGE HERO
    Full-screen background image with a dark overlay.
 ========================================================= */
 
 .hero {
-  position: relative;          /* Allows positioning child elements */
+  position: relative; /* Allows positioning child elements */
   width: 100%;
-  height: 100vh;               /* Standard viewport height */
-  height: 100svh;              /* More accurate mobile viewport height */
+  height: 100vh; /* Standard viewport height */
+  height: 100svh; /* More accurate mobile viewport height */
   min-height: 650px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;            /* Hides content outside the hero */
+  overflow: hidden; /* Hides content outside the hero */
   padding: 0;
 
   background-color: #111;
@@ -218,10 +214,10 @@ button {
      Second layer is the actual background photograph. */
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)),
-    url("https://images.pexels.com/photos/3353237/pexels-photo-3353237.jpeg");
+    url("../assets/heroImage.jpg");
 
   background-position: center center;
-  background-size: cover;      /* Fills the entire hero area */
+  background-size: cover; /* Fills the entire hero area */
   background-repeat: no-repeat;
   color: #fff;
 }
@@ -253,7 +249,6 @@ button {
   display: none !important;
 }
 
-
 /* =========================================================
    6. HERO CONTENT LAYOUT
    Positions the heading, description, and buttons.
@@ -262,7 +257,7 @@ button {
 /* Main content wrapper inside the hero. */
 .hero-grid {
   position: relative;
-  z-index: 2;                  /* Places text above the overlays */
+  z-index: 2; /* Places text above the overlays */
   width: 100%;
   max-width: 1200px;
   height: 100%;
@@ -280,7 +275,6 @@ button {
   max-width: 900px;
   margin: 0 auto;
 }
-
 
 /* =========================================================
    7. TYPOGRAPHY
@@ -333,7 +327,6 @@ h3 {
   opacity: 0;
   transform: translateY(12px);
 }
-
 
 /* =========================================================
    8. BUTTONS
@@ -394,7 +387,6 @@ h3 {
   color: var(--navy);
 }
 
-
 /* =========================================================
    9. FLOATING HERO DOTS
    Decorative dots positioned over the hero background.
@@ -413,26 +405,22 @@ h3 {
   position: absolute;
 }
 
-
 /* =========================================================
    10. HERO TABLET RESPONSIVENESS
 ========================================================= */
 
 @media (max-width: 900px) {
-
   /* Slightly adjusts the heading size on tablets. */
   .hero h1 {
     font-size: clamp(44px, 7vw, 65px);
   }
 }
 
-
 /* =========================================================
    11. HERO MOBILE RESPONSIVENESS
 ========================================================= */
 
 @media (max-width: 768px) {
-
   /* Adjusts the hero to fit smaller screens. */
   section.hero#home {
     width: 100%;
@@ -481,7 +469,6 @@ h3 {
   }
 }
 
-
 /* =========================================================
    12. TRUST STRIP
    Small information bar directly below the hero.
@@ -517,7 +504,6 @@ h3 {
   letter-spacing: 0.08em;
 }
 
-
 /* =========================================================
    13. GLOBAL SECTION SPACING
 ========================================================= */
@@ -526,7 +512,6 @@ h3 {
 section {
   padding: 94px 0;
 }
-
 
 /* =========================================================
    14. SECTION HEADINGS
@@ -564,7 +549,6 @@ section {
   line-height: 1.8;
   margin: 0;
 }
-
 
 /* =========================================================
    15. SERVICES SECTION
@@ -780,7 +764,6 @@ section {
   }
 }
 
-
 /* =========================================================
    16. INDUSTRIES SECTION
    Industry tabs and the information panel.
@@ -859,7 +842,6 @@ section {
     transform: none;
   }
 }
-
 
 /* =========================================================
    17. INDUSTRY BACKGROUND IMAGES
@@ -963,7 +945,6 @@ section {
   color: #111111;
 }
 
-
 /* =========================================================
    18. PORTFOLIO SECTION
    Project filters, website previews, and project information.
@@ -972,11 +953,10 @@ section {
 /* Portfolio section background. */
 .work {
   position: relative;
-isolation: isolate;
-overflow: hidden;
-background-color: #ffffff;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #ffffff;
 }
-
 
 /* Portfolio category filter buttons. */
 .filters {
@@ -1177,7 +1157,6 @@ background-color: #ffffff;
   margin-top: 20px;
 }
 
-
 /* =========================================================
    19. PROCESS SECTION
    Displays the steps involved in working with MAREVA.
@@ -1272,7 +1251,6 @@ background-color: #ffffff;
 .step.open h3 {
   color: var(--blue2);
 }
-
 
 /* =========================================================
    20. PRICING SECTION
@@ -1411,7 +1389,6 @@ background-color: #ffffff;
   color: #bbbbbb;
   margin-top: 28px;
 }
-
 
 /* =========================================================
    21. QUOTE CALCULATOR
@@ -1712,7 +1689,6 @@ background-color: #ffffff;
   background: rgba(1, 196, 105, 0.877);
 }
 
-
 /* =========================================================
    22. ABOUT SECTION
    Flipping card, image, description, and values.
@@ -1848,7 +1824,6 @@ background-color: #ffffff;
   padding-left: 9px;
 }
 
-
 /* =========================================================
    23. FAQ SECTION
    Searchable questions with expandable answers.
@@ -1962,7 +1937,6 @@ background-color: #ffffff;
   transform: rotate(45deg);
 }
 
-
 /* =========================================================
    24. CONTACT CTA BANNER
 ========================================================= */
@@ -1992,7 +1966,6 @@ background-color: #ffffff;
   color: var(--muted);
   margin: 0;
 }
-
 
 /* =========================================================
    25. CONTACT SECTION
@@ -2169,7 +2142,6 @@ background-color: #ffffff;
   margin-top: 2px;
 }
 
-
 /* =========================================================
    26. FOOTER
    Footer branding and navigation columns.
@@ -2235,7 +2207,6 @@ footer {
   font-size: 9px;
 }
 
-
 /* =========================================================
    27. SCROLL REVEAL AND LANGUAGE CONTROLS
 ========================================================= */
@@ -2291,7 +2262,6 @@ footer {
   background: var(--navy);
   color: #ffffff;
 }
-
 
 /* =========================================================
    28. MODAL WINDOW
@@ -2367,31 +2337,30 @@ footer {
   margin: 24px 0 6px;
 }
 
-
 /* =========================================================
    29. TOAST NOTIFICATIONS AND FLOATING BUTTONS
 ========================================================= */
 
 /* Temporary notification displayed near the bottom of the screen. */
 .toast {
-position: fixed;
-left: 50%;
-bottom: 26px;
-transform: translate(-50%, 40px);
-background: var(--navy);
-color: #ffffff;
-padding: 16px 28px;
-border-radius: 30px;
-font-size: 14px;
-font-weight: 600;
-box-shadow: var(--shadow);
-opacity: 0;
-pointer-events: none;
-transition: 0.3s;
-z-index: 90;
-max-width: 90vw;
-text-align: center;
-background: #15803D;
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 40px);
+  background: var(--navy);
+  color: #ffffff;
+  padding: 16px 28px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 90;
+  max-width: 90vw;
+  text-align: center;
+  background: #15803d;
 }
 
 /* Shows the notification and moves it into position. */
@@ -2469,7 +2438,6 @@ background: #15803D;
     transform: none;
   }
 }
-
 
 /* =========================================================
    30. HERO ENTRANCE ANIMATIONS AND DECORATIVE DOTS
@@ -2549,7 +2517,6 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    31. MARQUEE
    Continuously scrolling horizontal text strip.
@@ -2597,7 +2564,6 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    32. BUTTON SHINE EFFECT
    A light reflection moves across accent buttons on hover.
@@ -2631,7 +2597,6 @@ background: #15803D;
 .btn-gold:hover:after {
   left: 130%;
 }
-
 
 /* =========================================================
    33. SERVICE CARD POINTER HIGHLIGHT
@@ -2670,7 +2635,6 @@ background: #15803D;
 .intro.reveal:not(.visible) .kicker:before {
   transform: scaleX(0);
 }
-
 
 /* =========================================================
    34. SHARED VISIBILITY AND WHATSAPP ICONS
@@ -2718,7 +2682,6 @@ background: #15803D;
     opacity: 0;
   }
 }
-
 
 /* =========================================================
    35. WHATSAPP POPUP
@@ -2772,7 +2735,6 @@ background: #15803D;
   font-size: 20px;
   color: #979797;
 }
-
 
 /* =========================================================
    36. PROJECT FINDER
@@ -2858,13 +2820,11 @@ background: #15803D;
   border-radius: 20px;
 }
 
-
 /* =========================================================
    37. PROJECT FINDER AND WHATSAPP MOBILE ADJUSTMENTS
 ========================================================= */
 
 @media (max-width: 680px) {
-
   /* Reduces the finder container padding. */
   .fd-box {
     padding: 22px;
@@ -2882,14 +2842,12 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    38. MOBILE NAVIGATION
    Converts the desktop navigation links into a dropdown menu.
 ========================================================= */
 
 @media (max-width: 960px) {
-
   /* Shortens the navigation bar. */
   .nav {
     height: 68px;
@@ -2941,14 +2899,12 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    39. TABLET LAYOUT
    Adjusts grids and columns for medium-sized screens.
 ========================================================= */
 
 @media (max-width: 900px) {
-
   .hero-grid {
     gap: 15px;
   }
@@ -3006,14 +2962,12 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    40. MOBILE LAYOUT
    Adjusts the overall website for phone screens.
 ========================================================= */
 
 @media (max-width: 680px) {
-
   /* Narrower content container. */
   .wrap {
     width: min(100% - 34px, 540px);
@@ -3166,14 +3120,12 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    41. GLOBAL REDUCED-MOTION ACCESSIBILITY
    Respects the visitor's operating-system motion preference.
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   /* Disables smooth scrolling. */
   html {
     scroll-behavior: auto;
@@ -3194,7 +3146,6 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    42. ABOUT CARD MOTION EXCEPTION
    Keeps the card flip transition even with reduced motion.
@@ -3206,7 +3157,6 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    43. DESKTOP MARQUEE MOTION
    Changes marquee speed for desktop visitors requesting reduced motion.
@@ -3217,7 +3167,6 @@ background: #15803D;
     animation: scrollx 48s linear infinite !important;
   }
 }
-
 
 /* =========================================================
    44. OLDER HERO IMAGE ELEMENTS
@@ -3241,7 +3190,6 @@ background: #15803D;
   border-radius: 22px;
   z-index: 2;
 }
-
 
 /* =========================================================
    45. PORTFOLIO IMAGES AND PROJECT LINKS
@@ -3290,7 +3238,6 @@ background: #15803D;
     sans-serif;
 }
 
-
 /* =========================================================
    46. DIGITAL OFFER POPUP
    Full-screen overlay containing the promotional popup.
@@ -3313,7 +3260,6 @@ background: #15803D;
   background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(13px);
 }
-
 
 /* =========================================================
    47. OFFER POPUP CONTAINER
@@ -3353,7 +3299,6 @@ background: #15803D;
   text-align: left;
 }
 
-
 /* =========================================================
    48. POPUP CLOSE BUTTON
 ========================================================= */
@@ -3375,7 +3320,6 @@ background: #15803D;
 .digital-close:hover {
   color: #2f4bff;
 }
-
 
 /* =========================================================
    49. COUNTDOWN TIMER
@@ -3445,7 +3389,6 @@ background: #15803D;
   letter-spacing: 0.5px;
 }
 
-
 /* =========================================================
    50. OFFER BADGE
    Small status badge on the right-hand side.
@@ -3473,7 +3416,6 @@ background: #15803D;
   background: #2f4bff;
   animation: pulse 1.5s infinite;
 }
-
 
 /* =========================================================
    51. POPUP TEXT
@@ -3504,7 +3446,6 @@ background: #15803D;
 .digital-content h2 span {
   color: #2f4bff;
 }
-
 
 /* =========================================================
    52. DISCOUNT DISPLAY
@@ -3553,7 +3494,6 @@ background: #15803D;
   font-weight: 800;
   letter-spacing: 2px;
 }
-
 
 /* =========================================================
    53. OFFER DESCRIPTION AND BUTTON
@@ -3604,7 +3544,6 @@ background: #15803D;
   color: #000000;
 }
 
-
 /* =========================================================
    54. POPUP ENTRANCE ANIMATION
 ========================================================= */
@@ -3628,14 +3567,12 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    55. POPUP MOBILE LAYOUT
    Changes the two-column popup into a vertical layout.
 ========================================================= */
 
 @media (max-width: 650px) {
-
   /* Limits popup width on phones. */
   .digital-popup {
     width: min(100%, 440px);
@@ -3714,13 +3651,11 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    56. POPUP ACCESSIBILITY
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   /* Disables popup and status-dot animations. */
   .digital-popup,
   .status-dot {
@@ -3731,7 +3666,6 @@ background: #15803D;
     transition: none;
   }
 }
-
 
 /* =========================================================
    57. SERVICE DETAIL PAGES
@@ -3901,7 +3835,6 @@ background: #15803D;
   line-height: 1.8;
 }
 
-
 /* =========================================================
    58. INSTAGRAM FLOATING BUTTON
 ========================================================= */
@@ -3940,7 +3873,6 @@ background: #15803D;
   fill: #ffffff;
   stroke: none;
 }
-
 
 /* =========================================================
    59. SERVICE DETAIL RESPONSIVENESS
@@ -3989,7 +3921,6 @@ background: #15803D;
     min-height: 280px;
   }
 }
-
 
 /* =========================================================
    60. MARKETING PAGES
@@ -4073,7 +4004,6 @@ background: #15803D;
   box-shadow: 0 12px 35px rgba(19, 19, 19, 0.06);
 }
 
-
 /* =========================================================
    61. ABOUT PROSE
    Long-form text blocks on the About page.
@@ -4110,7 +4040,6 @@ background: #15803D;
 .about-prose-block p:last-child {
   margin-bottom: 0;
 }
-
 
 /* =========================================================
    62. DETAILED PRICING PAGE
@@ -4196,7 +4125,6 @@ background: #15803D;
   color: var(--navy);
 }
 
-
 /* =========================================================
    63. MARKETING CTA
    Call-to-action strip used on marketing pages.
@@ -4231,7 +4159,6 @@ background: #15803D;
   color: #d2d2d2;
   line-height: 1.7;
 }
-
 
 /* =========================================================
    64. WORK DETAIL PAGE
@@ -4418,7 +4345,6 @@ background: #15803D;
   margin-top: 25px;
 }
 
-
 /* =========================================================
    65. MARKETING PLAN CARDS
 ========================================================= */
@@ -4546,13 +4472,11 @@ background: #15803D;
   margin: 30px auto 0;
 }
 
-
 /* =========================================================
    66. MARKETING PAGE TABLET RESPONSIVENESS
 ========================================================= */
 
 @media (max-width: 900px) {
-
   /* Two plan cards per row. */
   .marketing-plan-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4601,13 +4525,11 @@ background: #15803D;
   }
 }
 
-
 /* =========================================================
    67. MARKETING PAGE MOBILE RESPONSIVENESS
 ========================================================= */
 
 @media (max-width: 680px) {
-
   /* Reduces marketing section spacing. */
   .marketing-section {
     padding: 62px 0;
@@ -4659,7 +4581,6 @@ background: #15803D;
     padding: 28px;
   }
 }
-
 
 /* =========================================================
    68. FINAL ACCENT BUTTON OVERRIDES
