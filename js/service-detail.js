@@ -202,9 +202,7 @@
             <p class="service-detail-lead">${service.description[index]}</p>
             <h2>${currentLanguage === 'sq' ? 'Si mund të të ndihmojmë' : 'How we can help'}</h2>
             <ul class="service-detail-list">${service.highlights.map(item => `<li>${item[index]}</li>`).join('')}</ul>
-            <div class="actions">
-              <a class="btn btn-ghost" href="../index.html#services">${currentLanguage === 'sq' ? 'Shiko të gjitha shërbimet' : 'Explore all services'}</a>
-            </div>
+            <br><br><br>
           </div>
           <div class="service-detail-visual">
             <img src="${service.image}" alt="${service.alt[index]}" loading="eager">

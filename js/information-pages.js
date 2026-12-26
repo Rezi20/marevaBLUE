@@ -32,7 +32,7 @@
       howHeading: ['A clear, collaborative process', 'Proces i qartë dhe bashkëpunues'],
       howFirst: ['We begin by listening and understanding your goals, current processes and the experience you want customers to have. Together, we define priorities and agree on a realistic scope before work begins.', 'Nisim duke dëgjuar dhe kuptuar qëllimet, proceset aktuale dhe përvojën që dëshiron t’u ofrosh klientëve. Së bashku përcaktojmë prioritetet dhe biem dakord për shtrirjen e projektit para se të fillojë puna.'],
       howSecond: ['During design and development, we share progress and use your feedback to refine the result. Before launch, we test the agreed scope and explain how to use the finished solution; support can continue as your needs evolve.', 'Gjatë dizajnit dhe zhvillimit ndajmë ecurinë dhe përdorim komentet e tua për ta përmirësuar rezultatin. Para publikimit testojmë shtrirjen e dakordësuar dhe shpjegojmë si përdoret zgjidhja; mbështetja mund të vazhdojë ndërsa nevojat ndryshojnë.'],
-      cta: ['Have a project in mind? Let’s talk. ', 'Ke një projekt në mendje? Të flasim. ↗'],
+      cta: ['Have a project in mind? Let’s talk. ', 'Ke një projekt në mendje? Të flasim. '],
       contact: ['Contact us', 'Na kontakto']
     },
     work: {
