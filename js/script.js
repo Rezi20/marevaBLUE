@@ -936,34 +936,78 @@
   }
 
  
-/* ============ booking ============ */
+
+
+  /* ============ booking ============ */
 
 const B = {
   day: null,
   slot: null,
   booked: [],
-  loading: false
+  loading: false,
+  submitting: false
 };
 
+const BOOKING_TIMEZONE = "Europe/Tirane";
+
+const loc = () =>
+  lang === "sq" ? "sq-AL" : "en-GB";
+
+// Current date and time in Albania
+function albaniaNow() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: BOOKING_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const get = (type) =>
+    parts.find((p) => p.type === type).value;
+
+  return {
+    date: `${get("year")}-${get("month")}-${get("day")}`,
+    time: `${get("hour")}:${get("minute")}`
+  };
+}
+
+// Convert date to YYYY-MM-DD
+const iso = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+// Upcoming working days, including today
 function nextDays(n) {
   const out = [];
-  const d = new Date();
+  const d = new Date(albaniaNow().date + "T12:00:00");
 
   while (out.length < n) {
-    d.setDate(d.getDate() + 1);
-
     // Exclude Saturday and Sunday
-    if (d.getDay() % 6) out.push(new Date(d));
+    if (d.getDay() % 6) {
+      out.push(new Date(d));
+    }
+
+    d.setDate(d.getDate() + 1);
   }
 
   return out;
 }
 
-const iso = (d) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+// Check whether a time has already passed
+function isExpired(day, time) {
+  if (!day || !time) return false;
 
-const loc = () => (lang === "sq" ? "sq-AL" : "en-GB");
+  const now = albaniaNow();
 
+  if (day < now.date) return true;
+  if (day > now.date) return false;
+
+  return time <= now.time;
+}
+
+// Render booking calendar
 async function renderBooking() {
   const days = nextDays(CONFIG.bookingDays);
 
@@ -976,6 +1020,7 @@ async function renderBooking() {
           type="button"
           class="filter ${B.day === k ? "active" : ""}"
           data-day="${k}"
+          ${B.submitting ? "disabled" : ""}
         >
           ${d.toLocaleDateString(loc(), { weekday: "short" })}
           <small>${d.toLocaleDateString(loc(), {
@@ -987,9 +1032,10 @@ async function renderBooking() {
     })
     .join("");
 
-  // Load booked slots for the selected date
+  // Load booked slots for selected date
   if (B.day) {
     const selectedDay = B.day;
+
     B.loading = true;
     B.booked = [];
 
@@ -997,14 +1043,17 @@ async function renderBooking() {
 
     try {
       const firebase = await window.marevaFirebaseReady;
-      const bookedSlots = await firebase.getBookedSlots(selectedDay);
 
-      // Ignore an outdated response if another date was selected
+      const bookedSlots =
+        await firebase.getBookedSlots(selectedDay);
+
+      // Ignore outdated responses
       if (B.day !== selectedDay) return;
 
       B.booked = bookedSlots;
     } catch (error) {
       console.error("Could not load booked slots:", error);
+
       toast(
         lang === "sq"
           ? "Nuk mund të kontrollohen oraret. Provoni përsëri."
@@ -1021,8 +1070,10 @@ async function renderBooking() {
   }
 }
 
+// Render time slots
 function renderSlots() {
   $("#slotChips").innerHTML = CONFIG.slots
+    .filter((s) => !isExpired(B.day, s))
     .map((s) => {
       const isBooked = B.booked.includes(s);
       const isSelected = B.slot === s;
@@ -1032,8 +1083,8 @@ function renderSlots() {
           type="button"
           class="filter ${isSelected ? "active" : ""}"
           data-slot="${s}"
-          ${isBooked || B.loading ? "disabled" : ""}
-          aria-disabled="${isBooked || B.loading}"
+          ${isBooked || B.loading || B.submitting ? "disabled" : ""}
+          aria-disabled="${isBooked || B.loading || B.submitting}"
           title="${isBooked ? (lang === "sq" ? "I rezervuar" : "Booked") : ""}"
         >
           ${s}${isBooked ? " · " + (lang === "sq" ? "Rezervuar" : "Booked") : ""}
@@ -1047,7 +1098,7 @@ function renderSlots() {
 $("#dayChips").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-day]");
 
-  if (!b) return;
+  if (!b || b.disabled || B.submitting) return;
 
   B.day = b.dataset.day;
   B.slot = null;
@@ -1060,37 +1111,66 @@ $("#dayChips").addEventListener("click", async (e) => {
 $("#slotChips").addEventListener("click", (e) => {
   const b = e.target.closest("[data-slot]");
 
-  if (!b || b.disabled || B.loading) return;
+  if (
+    !b ||
+    b.disabled ||
+    B.loading ||
+    B.submitting
+  ) return;
 
   B.slot = b.dataset.slot;
+
   renderSlots();
 });
 
+// Booking message
+function bookMessage(f) {
+  // Booking message
 function bookMessage(f) {
   const d = new FormData(f);
+
   const dt = new Date(B.day + "T12:00:00");
+
+  const formattedDate = new Intl.DateTimeFormat(loc(), {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: BOOKING_TIMEZONE
+  }).format(dt);
 
   return [
     tx("m_book"),
     "",
-    `${tx("m_date")}: ${dt.toLocaleDateString(loc(), {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    })} (${B.day})`,
-    `${tx("m_time")}: ${B.slot} (Europe/Tirane)`,
+    `${tx("m_date")}: ${formattedDate} (${B.day})`,
+    `${tx("m_time")}: ${B.slot} (${BOOKING_TIMEZONE})`,
     `${tx("m_name")}: ${d.get("name")}`,
     `${tx("m_email")}: ${d.get("email")}`,
     `${tx("m_service")}: ${selLabel(d.get("service"))}`
   ].join("\n");
 }
+}
 
+// Validate booking
 function bookValid(f) {
   if (f.elements.website.value) return false;
 
   if (!B.day || !B.slot) {
     toast(tx("t_pick"));
+    return false;
+  }
+
+  // Prevent booking expired times
+  if (isExpired(B.day, B.slot)) {
+    toast(
+      lang === "sq"
+        ? "Ky orar ka kaluar. Zgjidhni një tjetër."
+        : "This time has already passed. Please select another."
+    );
+
+    B.slot = null;
+    renderSlots();
+
     return false;
   }
 
@@ -1100,6 +1180,7 @@ function bookValid(f) {
         ? "Ky orar nuk është më i disponueshëm."
         : "This time slot is no longer available."
     );
+
     return false;
   }
 
@@ -1112,31 +1193,44 @@ $("#bookForm").addEventListener("submit", async (e) => {
 
   const f = e.target;
 
-  if (!bookValid(f)) return;
+  if (B.submitting || !bookValid(f)) return;
 
   const d = new FormData(f);
+
+  // Save selected date and time
+  const selectedDay = B.day;
+  const selectedSlot = B.slot;
+
   const button = f.querySelector('button[type="submit"]');
   const originalText = button.textContent;
 
+  B.submitting = true;
+
   button.disabled = true;
-  button.textContent = lang === "sq" ? "Duke dërguar..." : "Sending...";
+  button.textContent =
+    lang === "sq" ? "Duke dërguar..." : "Sending...";
+
+  renderSlots();
 
   try {
     const firebase = await window.marevaFirebaseReady;
 
-    // Check availability again immediately before saving
-    const latestBooked = await firebase.getBookedSlots(B.day);
+    // Check Firebase availability again
+    const latestBooked =
+      await firebase.getBookedSlots(selectedDay);
 
-    if (latestBooked.includes(B.slot)) {
+    // Check whether the slot is booked or expired
+    if (
+      latestBooked.includes(selectedSlot) ||
+      isExpired(selectedDay, selectedSlot)
+    ) {
       B.booked = latestBooked;
       B.slot = null;
 
-      await renderBooking();
-
       toast(
         lang === "sq"
-          ? "Ky orar sapo u rezervua. Ju lutemi zgjidhni një tjetër."
-          : "This time was just booked. Please select another."
+          ? "Ky orar nuk është më i disponueshëm."
+          : "This time slot is no longer available."
       );
 
       return;
@@ -1145,9 +1239,10 @@ $("#bookForm").addEventListener("submit", async (e) => {
     await firebase.saveBooking({
       name: d.get("name").trim(),
       email: d.get("email").trim(),
-      date: B.day,
-      time: B.slot,
-      service: $("#btopic").selectedOptions[0]?.textContent.trim() || "",
+      date: selectedDay,
+      time: selectedSlot,
+      service:
+        $("#btopic").selectedOptions[0]?.textContent.trim() || "",
       message: ""
     });
 
@@ -1160,21 +1255,26 @@ $("#bookForm").addEventListener("submit", async (e) => {
     f.reset();
 
     B.slot = null;
-    B.booked = [];
 
-    await renderBooking();
+    // Refresh booked slots
+    B.booked =
+      await firebase.getBookedSlots(selectedDay);
 
   } catch (error) {
     console.error("Firebase booking error:", error);
 
-    // Refresh availability in case another customer booked the slot
     try {
       const firebase = await window.marevaFirebaseReady;
-      B.booked = await firebase.getBookedSlots(B.day);
+
+      B.booked =
+        await firebase.getBookedSlots(selectedDay);
+
       B.slot = null;
-      renderSlots();
     } catch (refreshError) {
-      console.error("Availability refresh error:", refreshError);
+      console.error(
+        "Availability refresh error:",
+        refreshError
+      );
     }
 
     toast(
@@ -1184,8 +1284,12 @@ $("#bookForm").addEventListener("submit", async (e) => {
     );
 
   } finally {
+    B.submitting = false;
+
     button.disabled = false;
     button.textContent = originalText;
+
+    await renderBooking();
   }
 });
 
@@ -1194,6 +1298,16 @@ $("#bookForm").addEventListener("submit", async (e) => {
 
 // Initial booking calendar
 renderBooking();
+
+// Automatically refresh expired slots every minute
+setInterval(() => {
+  if (B.slot && isExpired(B.day, B.slot)) {
+    B.slot = null;
+  }
+
+  renderSlots();
+}, 60000);
+
 
 
   /* ============ reveal on scroll ============ */
