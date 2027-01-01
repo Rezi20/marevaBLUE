@@ -881,27 +881,27 @@ section {
    It then selects the corresponding background image. */
 
 #indPanel:has([data-indcta="hotel"]) .ind-panel {
-  background-image: url("https://images.trvl-media.com/lodging/133000000/132430000/132424100/132424025/48133123.jpg?impolicy=fcrop&w=1200&h=800");
+  background-image: url("../assets/Industries/Hotel-restourant.jpg");
 }
 
 #indPanel:has([data-indcta="clinic"]) .ind-panel {
-  background-image: url("https://albanianuniversity.edu.al/wp-content/uploads/2026/10/Klinika-Dentare-ufo.webp");
+  background-image: url("../assets/Industries/Dental-Clinic.JPG");
 }
 
 #indPanel:has([data-indcta="estate"]) .ind-panel {
-  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTHi49x4vrykr8ldZCnYDKr6BEmxDwdTb7nd7jXe1vxC4LAoA5ld4W9j4p&s=10");
+  background-image: url("../assets/Industries/realEstate.jpg");
 }
 
 #indPanel:has([data-indcta="car"]) .ind-panel {
-  background-image: url("https://img.sixt.com/1600/9d603d03-7745-4dfd-86c8-0824e23a1108.jpg");
+  background-image: url("../assets/Industries/rentcar.jpg");
 }
 
 #indPanel:has([data-indcta="shop"]) .ind-panel {
-  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4ajDgpSooRFAfCndyb2Ds_lD5XfT5Ci7nC-0PZj0rRMFNKa8xg_YB4uED&s=10");
+  background-image: url("../assets/Industries/onlineShop.jpg");
 }
 
 #indPanel:has([data-indcta="pro"]) .ind-panel {
-  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-gc67vGxzoJHvxQYU6veERXwcNFQ-Mi3jBbiCZzFHOny6uCgqJ8vvj-A&s=10");
+  background-image: url("../assets/Industries/proffesionalS.jpg");
 }
 
 /* Makes all industry panel text white. */
@@ -910,15 +910,22 @@ section {
 #indPanel .ind-panel p,
 #indPanel .ind-panel .ind-list li {
   color: #ffffff;
+  font-weight: 900;
 }
 
 /* Glass-style background behind the feature list. */
 #indPanel .ind-panel .ind-list {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.025);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
   height: 280px;
+  border-radius: 12px;
+  padding: 18px;
+  box-sizing: border-box;
+  width: 75%;
 }
 
 /* Overrides the previous list background and border. */
