@@ -911,6 +911,7 @@ section {
 #indPanel .ind-panel .ind-list li {
   color: #ffffff;
   font-weight: 900;
+  
 }
 
 /* Glass-style background behind the feature list. */
@@ -921,7 +922,9 @@ section {
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 
-  height: 280px;
+  height: auto;
+  min-height: 180px;
+
   border-radius: 12px;
   padding: 18px;
   box-sizing: border-box;
